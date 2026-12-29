@@ -91,3 +91,9 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Fixed one TypeScript index-signature error by passing an inline object literal for `dtype` instead of the named `WhisperComponentDtypes` interface.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 16 files), `vitest run` (**30/30 passed** in 89 ms), and `vite build` (61 ms).
 - **Commit:** `ab4c133` — `feat(worker): add typed protocol and Whisper WebGPU/WASM web worker` (pushed to `origin/main`).
+- **Docs Commit:** `bbbe201` — `docs: record Phase 5 Step 11 (whisper.worker.ts) completion`.
+
+### Step 12 — Worker Client Wrapper (`src/worker/client.ts`)
+- Implemented `WhisperWorkerClient` with lazy ES module worker initialization, `requestId` promise correlation, `status`/`progress` event callbacks, `Float32Array` clone before transferable `[audioCopy.buffer]` send (keeps main-thread audio reusable for model switching & benchmarking), crash/error cleanup, and instant cancellation via `worker.terminate()`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 17 files), `vitest run` (**30/30 passed** in 106 ms), and `vite build` (59 ms).
+- **Commit:** `aa10c4e` — `feat(worker): add WhisperWorkerClient with transferable PCM and instant cancel` (pushed to `origin/main`).
