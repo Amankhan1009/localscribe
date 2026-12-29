@@ -62,7 +62,7 @@
 | `tests/` | Partial (Phase 3 done) | Vitest unit tests (`guardrails`, `capabilities`, `exporters`, `telemetry`) |
 | `docs/` | Maintained | Architecture, privacy model, benchmarks, dev log, milestones, deployment plan, limitations |
 | `public/_headers` | Pending (Phase 7/9) | Cloudflare Pages security headers (CSP, COOP, COEP, Referrer-Policy, Permissions-Policy) |
-| `.github/workflows/ci.yml` | Pending (Phase 9) | Automated CI: `typecheck`, `lint`, `test`, `build` |
+| `.github/workflows/ci.yml` | Done (`19052e1`, `3d2a1d7`) | 4-job GitHub Actions CI: parallel `Typecheck`, `Lint`, `Unit Tests` -> `Build & Cloudflare Guard` (`dist/_headers` + 25 MiB limit check) |
 
 ---
 

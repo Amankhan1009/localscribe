@@ -150,3 +150,13 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Updated `public/_headers` CSP to allow `https://cdn.jsdelivr.net` in `script-src` and `connect-src`.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 22 files), `vitest run` (**30/30 passed** in 100 ms), and `vite build` (**141 ms**).
 - **`dist/assets/` total dropped to ~852 KB:** `index-*.css` (`6.3 KB`), `index-*.js` (`248 KB`), `whisper.worker-*.js` (`598 KB`).
+- **Commit:** `bbb3638` — `chore(build): externalize pinned ORT WASM via jsDelivr for Cloudflare Pages` (pushed to `origin/main`).
+
+---
+
+## 2026-12-29 — Phase 9: CI/CD & Production Deployment
+
+### Step 18 — Multi-Job GitHub Actions CI (`.github/workflows/ci.yml`)
+- Created GitHub Actions workflow pinned to Node `22` (matching `vite`, `oxlint`, and `vitest@5` `engines.node` requirements), least-privilege `permissions: contents: read`, and `concurrency` (`cancel-in-progress: true`).
+- Split into 4 clear named jobs for fast pinpoint diagnostics: `Typecheck`, `Lint`, `Unit Tests` (parallel) -> `Build & Cloudflare Guard` (`needs: [typecheck, lint, test]`, asserts `dist/_headers` exists and no file exceeds 25 MiB).
+- **Commits:** `19052e1`, `3d2a1d7` — pushed to `origin/main`.
