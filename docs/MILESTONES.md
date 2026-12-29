@@ -22,8 +22,9 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] `src/worker/protocol.ts` & `src/worker/whisper.worker.ts` (`ab4c133`) — typed protocol, `@huggingface/transformers` pipeline, WebGPU -> WASM fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, clear cache.
   - [x] `src/worker/client.ts` (`aa10c4e`) — main-thread worker manager with cloned transferable `ArrayBuffer` transfer and instant `worker.terminate()` cancel.
   - Verified: **30/30 Vitest tests**, `tsc -b --noEmit` 0 errors, `oxlint` 0 warnings/errors (17 files), `vite build` (59 ms).
-- [ ] **Phase 6 — Production UI & Telemetry Panel** *(Next)*
-  - Minimal accessible UI: capability banner, 3-tab input switcher, model picker & cache controls, searchable transcript, export buttons, live RTF/backend telemetry panel.
+- [ ] **Phase 6 — Production UI & Telemetry Panel** *(In progress)*
+  - [x] `src/index.css`, `CapabilityBanner.tsx`, `ModelControls.tsx`, `TelemetryPanel.tsx` (`2b145d0`) — minimal accessible studio UI, zero external fonts.
+  - [ ] `InputTabs.tsx`, `TranscriptView.tsx`, and `App.tsx` *(Step 14)* — wire all 3 input modes, searchable transcript + exports, and full live worker integration.
 - [ ] **Phase 7 — Privacy Hardening, Offline Mode & Real Verification**
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
 - [ ] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking**

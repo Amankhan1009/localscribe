@@ -97,3 +97,14 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Implemented `WhisperWorkerClient` with lazy ES module worker initialization, `requestId` promise correlation, `status`/`progress` event callbacks, `Float32Array` clone before transferable `[audioCopy.buffer]` send (keeps main-thread audio reusable for model switching & benchmarking), crash/error cleanup, and instant cancellation via `worker.terminate()`.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 17 files), `vitest run` (**30/30 passed** in 106 ms), and `vite build` (59 ms).
 - **Commit:** `aa10c4e` — `feat(worker): add WhisperWorkerClient with transferable PCM and instant cancel` (pushed to `origin/main`).
+- **Docs Commit:** `8b1a929` — `docs: mark Phase 5 complete after Step 12 (client.ts)`.
+
+---
+
+## 2026-12-29 — Phase 6: Production UI & Telemetry Panel
+
+### Step 13 — Studio Styling & Core Components
+- Replaced default Vite styles in `src/index.css` with minimal dark-studio CSS custom properties (system fonts only — zero external CDN requests).
+- Created `src/components/CapabilityBanner.tsx`, `src/components/ModelControls.tsx`, and `src/components/TelemetryPanel.tsx`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 20 files), `vitest run` (**30/30 passed** in 100 ms), and `vite build` (59 ms).
+- **Commit:** `2b145d0` — `feat(ui): add dark studio styles, capability banner, model controls, and telemetry panel` (pushed to `origin/main`).

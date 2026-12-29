@@ -57,7 +57,7 @@
 | `src/worker/protocol.ts` | Done (`ab4c133`) | Discriminated union request/response message protocol between UI thread and Whisper worker |
 | `src/worker/whisper.worker.ts` | Done (`ab4c133`) | Dedicated ES module worker running `@huggingface/transformers` Whisper (`WebGPU` -> `WASM` fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, Cache API size/clear) |
 | `src/worker/client.ts` | Done (`aa10c4e`) | Main-thread RPC-style client managing lazy worker creation, `requestId` correlation, cloned transferable `ArrayBuffer` sends, crash handling, and instant `worker.terminate()` cancel |
-| `src/components/` | Pending (Phase 6) | Focused React UI components styled with minimal custom CSS tokens |
+| `src/components/` | In progress (`2b145d0`) | `CapabilityBanner.tsx`, `ModelControls.tsx`, `TelemetryPanel.tsx` done; `InputTabs.tsx`, `TranscriptView.tsx`, and `App.tsx` wiring in Step 14 |
 | `tests/` | Partial (Phase 3 done) | Vitest unit tests (`guardrails`, `capabilities`, `exporters`, `telemetry`) |
 | `docs/` | Maintained | Architecture, privacy model, benchmarks, dev log, milestones, deployment plan, limitations |
 | `public/_headers` | Pending (Phase 7/9) | Cloudflare Pages security headers (CSP, COOP, COEP, Referrer-Policy, Permissions-Policy) |
