@@ -14,10 +14,11 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - `src/core/capabilities.ts` + `tests/capabilities.test.ts` (6 tests)
   - `src/core/exporters.ts` + `src/core/telemetry.ts` + `tests/exporters.test.ts` (7 tests) + `tests/telemetry.test.ts` (5 tests)
   - Total verified: **30/30 Vitest tests**, `tsc -b --noEmit` 0 errors, `oxlint` 0 warnings/errors.
-- [ ] **Phase 4 — Audio, Live Mic & Video-Audio Ingestion** *(In progress)*
+- [x] **Phase 4 — Audio, Live Mic & Video-Audio Ingestion** (`d413a9b`, `c83322a`)
   - [x] `src/media/audioDecode.ts` (`d413a9b`) — audio + short video -> 16 kHz mono `Float32Array`, codec/no-audio errors, `AudioContext.close()` & `URL.revokeObjectURL()` cleanup.
-  - [ ] `src/media/micRecorder.ts` *(Step 10)* — `MediaRecorder` start/pause/resume/stop, timer, permission handling, guaranteed `track.stop()`.
-- [ ] **Phase 5 — Web Worker & On-Device Whisper Engine**
+  - [x] `src/media/micRecorder.ts` (`c83322a`) — `MediaRecorder` start/pause/resume/stop, timer, permission handling, guaranteed `track.stop()`.
+  - Verified: **30/30 Vitest tests**, `tsc -b --noEmit` 0 errors, `oxlint` 0 warnings/errors (14 files), `vite build` (60 ms).
+- [ ] **Phase 5 — Web Worker & On-Device Whisper Engine** *(Next)*
   - Typed worker protocol, `@huggingface/transformers` pipeline, WebGPU -> WASM fallback, `shader-f16` guard, progress streaming, chunked timestamps, cancel/abort, clear cache.
 - [ ] **Phase 6 — Production UI & Telemetry Panel**
   - Minimal accessible UI: capability banner, 3-tab input switcher, model picker & cache controls, searchable transcript, export buttons, live RTF/backend telemetry panel.

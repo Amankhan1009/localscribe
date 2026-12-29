@@ -13,8 +13,8 @@ Every document here is updated **only after real verification** (passing tests, 
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | End-to-end data flow, folder boundaries, model presets, and WebGPU/WASM architectural decisions | Active (through Phase 3) |
 | [`PRIVACY_MODEL.md`](./PRIVACY_MODEL.md) | Zero-upload guarantees, expected network activity, threat model, and independent verification procedure | Active (CSP & offline test in Phase 7) |
 | [`BENCHMARKS.md`](./BENCHMARKS.md) | Reproducible benchmark methodology and result matrix for WebGPU vs. WASM on Apple Silicon M5 | Template ready (`TBD` until Phase 8) |
-| [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) | Chronological step-by-step engineering log mapped to verified Git commits | Active (through commit `d413a9b`) |
-| [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (Phases 1–3 done, Phase 4 in progress) |
+| [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) | Chronological step-by-step engineering log mapped to verified Git commits | Active (through commit `c83322a`) |
+| [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (Phases 1–4 done, Phase 5 next) |
 | [`DEPLOYMENT.md`](./DEPLOYMENT.md) | `$0` Cloudflare Pages hosting plan, build settings, security headers, and post-deploy checks | Planned (Phase 9) |
 | [`LIMITATIONS.md`](./LIMITATIONS.md) | Honest browser memory guardrails, codec limits, WebGPU/`shader-f16` caveats, and v1 scope boundaries | Active |
 

@@ -73,3 +73,9 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Implemented pre-decode file/video validation using `guardrails.ts`, best-effort `<video preload="metadata">` duration probing with guaranteed `URL.revokeObjectURL()` cleanup, `AudioContext.close()` in `finally`, fast-path copy for existing 16 kHz mono buffers, and `OfflineAudioContext` resampling to standalone `Float32Array`.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 13 files), `vitest run` (**30/30 passed** in 95 ms), and `vite build` (65 ms).
 - **Commit:** `d413a9b` — `feat(media): add safe audio and video-audio decoder to 16kHz mono PCM` (pushed to `origin/main`).
+- **Docs Commit:** `4320fef` — `docs: record Phase 4 Step 9 (audioDecode.ts) completion`.
+
+### Step 10 — Live Microphone Recorder (`src/media/micRecorder.ts`)
+- Implemented `MicRecorderController` with cross-browser MIME probing (`audio/webm;codecs=opus` -> `audio/webm` -> `audio/mp4` -> `audio/ogg;codecs=opus`), pause/resume-accurate elapsed timer, 15-min auto-stop cap, friendly permission/hardware error mapping, async `'stop'` event flush before assembling `Blob`, and guaranteed `track.stop()` cleanup across all exit paths.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 14 files), `vitest run` (**30/30 passed** in 83 ms), and `vite build` (60 ms).
+- **Commit:** `c83322a` — `feat(media): add MediaRecorder mic controller with guaranteed track cleanup` (pushed to `origin/main`).
