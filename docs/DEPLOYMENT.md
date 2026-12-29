@@ -23,6 +23,7 @@ Because `localscribe` has **zero backend** and **zero Functions/SSR**, Cloudflar
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Node version:** Pin an LTS version (e.g., `22`) and verify parity with GitHub Actions CI before deploying (local machine is on Node `v26.5.0`).
+- **Known blocker to solve before deploy:** Vite 8 bundled `dist/assets/ort-wasm-simd-threaded.asyncify-*.wasm` at **28.7 MB (`27.4 MiB`)**, which exceeds Cloudflare Pages' **25 MiB** single-file limit. Must be resolved cleanly (e.g., externalizing `onnxruntime-web` WASM assets via `wasmPaths` or checking split/alternative host limits) during Phase 7/9.
 
 ---
 

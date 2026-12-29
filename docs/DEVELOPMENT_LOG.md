@@ -108,3 +108,12 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Created `src/components/CapabilityBanner.tsx`, `src/components/ModelControls.tsx`, and `src/components/TelemetryPanel.tsx`.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 20 files), `vitest run` (**30/30 passed** in 100 ms), and `vite build` (59 ms).
 - **Commit:** `2b145d0` — `feat(ui): add dark studio styles, capability banner, model controls, and telemetry panel` (pushed to `origin/main`).
+- **Docs Commit:** `8274304` — `docs: record Phase 6 Step 13 UI components and styles`.
+
+### Step 14 — Input Tabs, Transcript Exports & App Wiring
+- Caught & restored empty `src/components/TelemetryPanel.tsx` file from Step 13.
+- Created `src/components/InputTabs.tsx` (Audio / Live Mic / Short Video tabs, drag-and-drop, mic unmount cleanup) and `src/components/TranscriptView.tsx` (live search, copy, `.txt`/`.md`/`.srt`/`.json` downloads with delayed `URL.revokeObjectURL` for Safari).
+- Wired complete app inside `src/App.tsx` with React 19 StrictMode-safe lazy worker ref, reusable decoded PCM for model switching, and graceful `AbortError` cancel handling.
+- Verified `typecheck` (0 errors), `vitest run` (**30/30 passed** in 81 ms), `vite build` (**341 ms**), and `oxlint` (0 errors, 1 minor `react(purity)` warning on `new Date().toISOString()` in `src/App.tsx:212` — queued for quick fix).
+- **Important production deploy catch from `vite build`:** Vite emitted `dist/assets/ort-wasm-simd-threaded.asyncify-AkdHdxrx.wasm` at **28.7 MB (`27.4 MiB`)**, which exceeds **Cloudflare Pages' 25 MiB per-file static asset limit**. Queued to resolve cleanly before Phase 9 deployment.
+- **Commit:** `45729bf` — `feat(ui): wire input tabs, transcript exports, telemetry panel, and App shell` (pushed to `origin/main`).

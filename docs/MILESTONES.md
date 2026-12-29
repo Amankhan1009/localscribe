@@ -22,10 +22,12 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] `src/worker/protocol.ts` & `src/worker/whisper.worker.ts` (`ab4c133`) — typed protocol, `@huggingface/transformers` pipeline, WebGPU -> WASM fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, clear cache.
   - [x] `src/worker/client.ts` (`aa10c4e`) — main-thread worker manager with cloned transferable `ArrayBuffer` transfer and instant `worker.terminate()` cancel.
   - Verified: **30/30 Vitest tests**, `tsc -b --noEmit` 0 errors, `oxlint` 0 warnings/errors (17 files), `vite build` (59 ms).
-- [ ] **Phase 6 — Production UI & Telemetry Panel** *(In progress)*
-  - [x] `src/index.css`, `CapabilityBanner.tsx`, `ModelControls.tsx`, `TelemetryPanel.tsx` (`2b145d0`) — minimal accessible studio UI, zero external fonts.
-  - [ ] `InputTabs.tsx`, `TranscriptView.tsx`, and `App.tsx` *(Step 14)* — wire all 3 input modes, searchable transcript + exports, and full live worker integration.
-- [ ] **Phase 7 — Privacy Hardening, Offline Mode & Real Verification**
+- [x] **Phase 6 — Production UI & Telemetry Panel** (`2b145d0`, `45729bf`)
+  - [x] `src/index.css`, `CapabilityBanner.tsx`, `ModelControls.tsx`, `TelemetryPanel.tsx` (`2b145d0`, `45729bf`) — minimal accessible studio UI, zero external fonts.
+  - [x] `InputTabs.tsx`, `TranscriptView.tsx`, and `App.tsx` (`45729bf`) — all 3 input modes, searchable transcript + `.txt`/`.md`/`.srt`/`.json` exports, full live worker integration.
+  - Verified: `typecheck` 0 errors, `vitest` **30/30**, `vite build` **341 ms** (`whisper.worker` bundled!).
+  - Open polish before deploy: fix 1 `oxlint` `react(purity)` warning in `src/App.tsx:212`, and handle **28.7 MB** bundled `.wasm` file vs Cloudflare Pages 25 MiB per-file limit.
+- [ ] **Phase 7 — Privacy Hardening, Offline Mode & Real Verification** *(Next — start with live `npm run dev` test!)*
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
 - [ ] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking**
   - Populate `docs/BENCHMARKS.md` with measured M5 WebGPU vs. WASM load time, inference time, RTF, cache size, and accuracy notes.
