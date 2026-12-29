@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify Cloudflare Pages headers and 25 MiB asset limit
+        run: |
+          test -f dist/_headers
+          oversized=$(find dist -type f -size +25M)
+          if [ -n "$oversized" ]; then
+            echo "Oversized files exceed Cloudflare Pages 25 MiB limit:"
+            echo "$oversized"
+            exit 1
+          fi
+          du -sh dist
