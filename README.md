@@ -5,24 +5,11 @@
 > Open one link -> zero install -> zero login -> zero upload -> works offline -> free forever.  
 > Private audio and video never leave your device. Download the quantized Whisper model once, disconnect Wi-Fi, and transcribe + export right inside your browser for $0 server cost.
 
-![Status](https://img.shields.io/badge/status-in%20development%20(Phase%203%20done)-blue)
-
 ---
 
-## Current Status
+## Project Status
 
-- [x] **Phase 1** — Architecture, threat model & design approval
-- [x] **Phase 2** — Vite + React + TypeScript scaffold, COOP/COEP headers, GitHub repo
-- [x] **Phase 3** — Pure core logic (`models`, `guardrails`, `capabilities`, `exporters`, `telemetry`) + 30 passing Vitest unit tests
-- [ ] **Phase 4** — Audio, live mic (`MediaRecorder`), and short video-audio ingestion (`16 kHz` mono)
-- [ ] **Phase 5** — Dedicated Web Worker + `@huggingface/transformers` Whisper engine (WebGPU / WASM fallback)
-- [ ] **Phase 6** — Production UI & LLMOps telemetry panel
-- [ ] **Phase 7** — Privacy hardening (strict CSP, offline PWA shell, Network-tab & airplane-mode proof)
-- [ ] **Phase 8** — Reproducible M5 WebGPU vs. WASM benchmarks
-- [ ] **Phase 9** — GitHub Actions CI & $0 Cloudflare Pages deployment
-- [ ] **Phase 10** — Final launch docs, screenshots & verification
-
-> **Note:** No live URL, screenshots, or benchmark numbers are published yet—those slots will be filled with real measured results as Phases 8–10 complete.
+Track live phase progress, verified commits, and next steps in [`docs/MILESTONES.md`](./docs/MILESTONES.md) and [`docs/DEVELOPMENT_LOG.md`](./docs/DEVELOPMENT_LOG.md).
 
 ---
 
@@ -66,7 +53,9 @@ npm run dev         # local dev server with COOP/COEP headers
 
 ---
 
-## Project Documentation (`docs/`)
+## Project Documentation ([`docs/`](./docs/README.md))
+
+- [`docs/README.md`](./docs/README.md) — Documentation index and navigation guide
 
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — End-to-end data flow, module boundaries, and WebGPU/WASM design
 - [`docs/PRIVACY_MODEL.md`](./docs/PRIVACY_MODEL.md) — Zero-upload guarantees, CSP/COOP/COEP design, and threat model
