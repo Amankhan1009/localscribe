@@ -160,3 +160,9 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Created GitHub Actions workflow pinned to Node `22` (matching `vite`, `oxlint`, and `vitest@5` `engines.node` requirements), least-privilege `permissions: contents: read`, and `concurrency` (`cancel-in-progress: true`).
 - Split into 4 clear named jobs for fast pinpoint diagnostics: `Typecheck`, `Lint`, `Unit Tests` (parallel) -> `Build & Cloudflare Guard` (`needs: [typecheck, lint, test]`, asserts `dist/_headers` exists and no file exceeds 25 MiB).
 - **Commits:** `19052e1`, `3d2a1d7` — pushed to `origin/main`.
+- **Docs Commit:** `aa481f4` — `docs: record 4-job GitHub Actions CI workflow`.
+
+### Step 19 — Live `$0` Cloudflare Deployment & Header Verification
+- Deployed `main` via **Cloudflare Workers Static Assets** (`Build #4ce8507f`, Node `22.24.0`, `2s` build, `$0` static requests).
+- Enabled public Production route: **`https://localscribe.amankhan34356.workers.dev`** (left Cloudflare Zero Trust Access OFF to preserve zero-login access).
+- Verified via `curl -sI`: **`HTTP/2 200`** with all 7 security/isolation headers active (`CSP`, `COOP: same-origin`, `COEP: credentialless`, `Permissions-Policy`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`).

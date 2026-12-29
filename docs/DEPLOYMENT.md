@@ -1,6 +1,6 @@
-# Deployment Plan — `localscribe` (`$0` Static Hosting)
+# Deployment — `localscribe` (`$0` Static Hosting)
 
-> **Status:** _Planned for Phase 9._ Not deployed yet.
+> **Status:** **LIVE** at https://localscribe.amankhan34356.workers.dev (Cloudflare Workers Static Assets — `$0`, unlimited static requests).
 
 ---
 
@@ -41,10 +41,16 @@ To be created, tested against Hugging Face model fetches, and verified in Phase 
 
 ---
 
-## Post-Deploy Verification Checklist (Phase 9)
+## Post-Deploy Verification Results (2026-12-29)
 
-- [ ] Live HTTPS URL loads cleanly with zero console errors.
-- [ ] `curl -I <live-url>` confirms CSP, COOP, COEP, and security headers are present.
-- [ ] `globalThis.crossOriginIsolated === true` in browser DevTools Console.
-- [ ] Microphone permission prompt works over HTTPS and releases mic indicator after stop.
-- [ ] DevTools Network tab confirms zero audio uploads and offline transcription works after caching model.
+- [x] Live HTTPS URL loads with **`HTTP/2 200`**: `https://localscribe.amankhan34356.workers.dev`
+- [x] `curl -sI https://localscribe.amankhan34356.workers.dev` verified **all 7 headers live**:
+  - `content-security-policy`: `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net blob: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`
+  - `cross-origin-opener-policy: same-origin`
+  - `cross-origin-embedder-policy: credentialless`
+  - `permissions-policy: camera=(), geolocation=(), microphone=(self)`
+  - `referrer-policy: no-referrer`
+  - `x-content-type-options: nosniff`
+  - `x-frame-options: DENY`
+- [x] Public access left open (Cloudflare Zero Trust **Access** kept OFF to preserve zero-login promise).
+- [ ] Confirm `globalThis.crossOriginIsolated === true`, zero CSP console errors, mic transcription, and offline reload in Chrome on the live URL.

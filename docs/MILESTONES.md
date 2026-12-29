@@ -36,9 +36,11 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
 - [ ] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking**
   - Populate `docs/BENCHMARKS.md` with measured M5 WebGPU vs. WASM load time, inference time, RTF, cache size, and accuracy notes.
-- [ ] **Phase 9 — Testing, CI/CD & `$0` Production Deployment** *(In progress)*
-  - [x] `.github/workflows/ci.yml` (`19052e1`, `3d2a1d7`) — 4 named jobs (`Typecheck`, `Lint`, `Unit Tests`, `Build & Cloudflare Guard`). *(Confirm green run on GitHub Actions!)*
-  - [ ] Deploy to Cloudflare Pages (`$0` static, `NODE_VERSION=22`), verify live HTTPS headers (`curl -sI`), `crossOriginIsolated`, mic permission, and offline reload.
+- [ ] **Phase 9 — Testing, CI/CD & `$0` Production Deployment** *(Almost done — live URL verified via `curl`!)*
+  - [x] `.github/workflows/ci.yml` (`19052e1`, `3d2a1d7`) — 4 named jobs (`Typecheck`, `Lint`, `Unit Tests`, `Build & Cloudflare Guard`).
+  - [x] Deployed live on Cloudflare Workers Static Assets (`$0` forever, `NODE_VERSION=22`): **`https://localscribe.amankhan34356.workers.dev`**.
+  - [x] Verified live HTTPS response headers (`HTTP/2 200`, CSP, COOP, COEP, Permissions-Policy, Referrer-Policy, nosniff, X-Frame-Options).
+  - [ ] Final live-URL Chrome smoke test (`crossOriginIsolated`, 0 CSP console errors, HTTPS mic transcription, offline test).
 - [ ] **Phase 10 — Documentation & Public Launch Prep**
   - Update `README.md` and `docs/` with real live URL, screenshots, measured benchmark table, and launch summary.
 - [ ] **Phase 11 — Optional v1.5 On-Device Notes & Action Items**

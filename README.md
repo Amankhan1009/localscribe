@@ -69,5 +69,5 @@ npm run dev         # local dev server with COOP/COEP headers
 
 ## Live Demo & Screenshots
 
-- **Live URL:** _Pending Phase 9 (Cloudflare Pages deployment)_
-- **Screenshots:** _Pending Phase 6–10_
+- **Live URL:** https://localscribe.amankhan34356.workers.dev *(Cloudflare Workers Static Assets — `$0` forever, unlimited static requests, strict CSP + COOP/COEP verified via `curl -sI`)*
+- **Screenshots:** _Add final screenshots in `docs/` during Phase 10 polish_
