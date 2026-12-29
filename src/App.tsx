@@ -42,6 +42,7 @@ export default function App() {
   const [segments, setSegments] = useState<TranscriptSegment[]>([])
   const [metrics, setMetrics] = useState<InferenceMetrics | null>(null)
   const [fellBackToWasm, setFellBackToWasm] = useState(false)
+  const [completedAtIso, setCompletedAtIso] = useState<string | undefined>(undefined)
 
   const getClient = useCallback(() => {
     if (!clientRef.current) {
@@ -135,6 +136,8 @@ export default function App() {
 
       setSegments(result.segments)
       setMetrics(result.metrics)
+      setCompletedAtIso(new Date().toISOString())
+      setCompletedAtIso(new Date().toISOString())
       setFellBackToWasm(result.fellBackToWasm)
       setCacheSizeBytes(result.metrics.cacheSizeBytes)
       setLoadedModelLabel(
@@ -159,6 +162,7 @@ export default function App() {
     setWarnings([])
     setSegments([])
     setMetrics(null)
+    setCompletedAtIso(undefined)
     setIsBusy(true)
     setStatusMessage(`Decoding ${displayName} locally to 16 kHz mono...`)
 
@@ -209,7 +213,7 @@ export default function App() {
     modelRepoId: metrics?.modelRepoId,
     backend: metrics?.backend,
     durationSeconds: loadedMedia?.decoded.durationSeconds,
-    createdAtIso: metrics ? new Date().toISOString() : undefined,
+    createdAtIso: completedAtIso,
   }
 
   return (
