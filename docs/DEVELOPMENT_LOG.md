@@ -1,0 +1,66 @@
+# Development Log — `localscribe`
+
+Chronological record of verified engineering steps, decisions, fixes, and commits on `main`.
+
+---
+
+## 2026-12-28 — Phase 1: Architecture & Design Approval
+- Finalized zero-server client-only architecture (Audio / Mic / Short Video -> 16 kHz mono `Float32Array` -> Web Worker -> `@huggingface/transformers` -> WebGPU/WASM -> Cache API).
+- Verified current npm/HF package availability (`@huggingface/transformers` 4.x line and `onnx-community/whisper-{tiny,base,small}.en` + `onnx-community/whisper-base`).
+- Selected **Cloudflare Pages** (`$0`, unlimited static bandwidth, `public/_headers`), **minimal custom CSS**, and split encoder/decoder quantization defaults.
+- Identified early COOP/COEP header requirement (`same-origin` + `credentialless`) for multi-threaded WASM fallback without breaking Hugging Face model fetches.
+
+---
+
+## 2026-12-29 — Phase 2: Environment & Project Setup
+
+### Step 1 — Verify Local Toolchain
+- Verified `/Users/mdamanalam/localscribe` (empty directory), Node `v26.5.0`, npm `11.17.0`, Git `2.54.0`, architecture `arm64`.
+
+### Step 2 — Scaffold Vite + React + TypeScript
+- Ran `create-vite v9.4.2` (`--template react-ts --no-interactive`).
+- Template installed React `^19.3.1`, Vite `^8.4.5`, TypeScript `~7.1.2`, and **`oxlint` `^1.98.0`** (instead of ESLint). Keeping `oxlint` for fast, zero-bloat linting.
+- `npm install` completed with `0 vulnerabilities`.
+
+### Step 3 — Install ML & Test Dependencies
+- Installed `@huggingface/transformers ^4.4.0` (runtime dependency).
+- Installed `vitest ^5.1.2` and `@webgpu/types ^0.1.74` (dev dependencies).
+- Noted npm 11 `allow-scripts` warnings for `fsevents`, `onnxruntime-node`, and `protobufjs`. Kept scripts unapproved because `localscribe` never runs Node native ONNX binaries.
+- Inspected `tsconfig.app.json` and caught strict TypeScript 7 rules: `erasableSyntaxOnly: true` and `verbatimModuleSyntax: true`.
+
+### Step 4 — Configure Vite Headers, Strict TypeScript & Baseline Commit
+- Updated `package.json` with `typecheck`, `test`, and `test:watch` scripts.
+- Updated `vite.config.ts` with `COOP: same-origin`, `COEP: credentialless`, `worker: { format: 'es' }`, and `build: { target: 'esnext' }`.
+- Updated `tsconfig.app.json` to include `"@webgpu/types"` and `"tests"`.
+- Cleaned `index.html` metadata with zero external fonts/CDNs.
+- Verified `typecheck`, `lint`, and `build` passed.
+- **Commit:** `adbc130` — `chore: scaffold localscribe with Vite, React, TS, transformers.js, and Vitest`
+
+### Step 5 — Connect GitHub Remote & Push
+- `gh` CLI not installed; linked `origin` manually to `https://github.com/Amankhan1009/localscribe.git`.
+- Pushed `main` -> `origin/main` cleanly.
+
+---
+
+## 2026-12-29 — Phase 3: Pure Logic & Unit Tests First
+
+### Step 6 — Model Registry & Input Guardrails
+- Created `src/core/models.ts`, `src/core/guardrails.ts`, and `tests/guardrails.test.ts`.
+- Caught & fixed two path typos (`src/core/model.ts` -> `src/core/models.ts`, `src/tests/guardrails.test.ts` -> `tests/guardrails.test.ts`).
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 6 files), `vitest run` (**12/12 passed** in 122 ms).
+- **Commit:** `fab5167` — `feat(core): add Whisper model registry, input guardrails, and unit tests` (pushed to `origin/main`).
+
+### Step 7 — Device Capability Checker
+- Created `src/core/capabilities.ts` and `tests/capabilities.test.ts` using dependency injection (`buildCapabilityReport` pure function + `detectDeviceCapabilities` browser wrapper).
+- Probes WebGPU adapter, `shader-f16` feature flag, WASM support, `crossOriginIsolated`, and storage quota safely inside `try/catch`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 8 files), `vitest run` (**18/18 passed** in 90 ms).
+- **Commit:** `7a5791e` — `feat(core): add WebGPU/WASM capability checker and unit tests` (pushed to `origin/main`).
+
+### Step 8 — Exporters & RTF Telemetry Math
+- Created `src/core/exporters.ts`, `src/core/telemetry.ts`, `tests/exporters.test.ts`, and `tests/telemetry.test.ts`.
+- Implemented integer-millisecond-first SRT timestamp rounding (prevents `59.9999 -> 00:00:59,1000`), `end: null` fallback, filename sanitization, and `NaN`/`Infinity`-safe `computeRtf`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 12 files), `vitest run` (**30/30 passed** in 102 ms).
+- **Commit:** `d879feb` — `feat(core): add transcript exporters, RTF telemetry math, and unit tests` (pushed to `origin/main`).
+
+### Documentation Organization (`docs/`)
+- Kept `README.md` at repository root and organized the remaining 7 living docs cleanly inside `docs/`.
