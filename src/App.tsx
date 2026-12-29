@@ -100,15 +100,15 @@ export default function App() {
       })
       const preset = getModelPreset(ready.modelId)
       setLoadedModelLabel(
-        `${preset.label} • ${ready.backendUsed.toUpperCase()} (${ready.dtypeLabel})`,
+        `${preset.label} · ${ready.backendUsed.toUpperCase()} (${ready.dtypeLabel})`,
       )
       setFellBackToWasm(ready.fellBackToWasm)
       setCacheSizeBytes(ready.cacheSizeBytes)
-      setStatusMessage(`Model ready on ${ready.backendUsed.toUpperCase()}.`)
+      setStatusMessage(`Ready on ${ready.backendUsed.toUpperCase()}.`)
       setProgress(null)
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
-        setStatusMessage('Model loading cancelled.')
+        setStatusMessage('Cancelled.')
       } else {
         setErrorMessage(error instanceof Error ? error.message : String(error))
       }
@@ -121,7 +121,7 @@ export default function App() {
     setErrorMessage(null)
     setProgress(null)
     setIsBusy(true)
-    setStatusMessage('Starting on-device transcription...')
+    setStatusMessage('Transcribing locally...')
     try {
       const preset = getModelPreset(selectedModelId)
       const result = await getClient().transcribe({
@@ -137,17 +137,16 @@ export default function App() {
       setSegments(result.segments)
       setMetrics(result.metrics)
       setCompletedAtIso(new Date().toISOString())
-      setCompletedAtIso(new Date().toISOString())
       setFellBackToWasm(result.fellBackToWasm)
       setCacheSizeBytes(result.metrics.cacheSizeBytes)
       setLoadedModelLabel(
-        `${preset.label} • ${result.metrics.backend.toUpperCase()} (${result.metrics.dtypeLabel})`,
+        `${preset.label} · ${result.metrics.backend.toUpperCase()} (${result.metrics.dtypeLabel})`,
       )
-      setStatusMessage('Transcription complete (100% local).')
+      setStatusMessage('Done.')
       setProgress(null)
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
-        setStatusMessage('Transcription cancelled.')
+        setStatusMessage('Cancelled.')
         setProgress(null)
       } else {
         setErrorMessage(error instanceof Error ? error.message : String(error))
@@ -164,7 +163,7 @@ export default function App() {
     setMetrics(null)
     setCompletedAtIso(undefined)
     setIsBusy(true)
-    setStatusMessage(`Decoding ${displayName} locally to 16 kHz mono...`)
+    setStatusMessage('Decoding to 16 kHz mono...')
 
     try {
       const decoded = await decodeMediaToWhisperAudio(media, {
@@ -186,7 +185,7 @@ export default function App() {
   const handleCancel = () => {
     clientRef.current?.cancel()
     setProgress(null)
-    setStatusMessage('Cancelled and worker reset.')
+    setStatusMessage('Cancelled.')
     setIsBusy(false)
   }
 
@@ -198,9 +197,7 @@ export default function App() {
       const deleted = await getClient().clearCache()
       setLoadedModelLabel(null)
       setCacheSizeBytes(0)
-      setStatusMessage(
-        deleted ? 'Cached models cleared from this browser.' : 'Model cache was already empty.',
-      )
+      setStatusMessage(deleted ? 'Cache cleared.' : 'Cache was already empty.')
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : String(error))
     } finally {
@@ -217,109 +214,144 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="app-header">
-        <div>
-          <h1 className="brand-title">localscribe</h1>
-          <p className="brand-subtitle">
-            Zero-server, offline WebGPU audio, microphone &amp; video transcription studio.
-          </p>
+    <div className="studio-shell">
+      <header className="topbar">
+        <div className="topbar-left">
+          <h1 className="wordmark">localscribe</h1>
+          <span className="wordmark-sub">On-device Whisper transcription</span>
         </div>
-        <span className="privacy-pill">● Local Only · Zero Upload</span>
+
+        <div className="topbar-right">
+          {capabilities && (
+            <span className="status-inline mono">
+              <span
+                className={`status-dot ${capabilities.webgpuAvailable ? '' : 'status-dot-warn'}`}
+                aria-hidden="true"
+              />
+              {capabilities.webgpuAvailable ? 'WebGPU' : 'WASM'}
+              {capabilities.adapterLabel ? ` · ${capabilities.adapterLabel}` : ''}
+            </span>
+          )}
+          <span className="status-inline">Local only</span>
+        </div>
       </header>
 
-      <CapabilityBanner capabilities={capabilities} isDetecting={isDetecting} />
+      <div className="workspace">
+        <aside className="rail" aria-label="Controls">
+          <InputTabs
+            activeSource={activeSource}
+            onSourceChange={setActiveSource}
+            disabled={isBusy || isDetecting || (capabilities !== null && !capabilities.canRunInference)}
+            onMediaReady={(media, source, displayName) =>
+              void handleMediaReady(media, source, displayName)
+            }
+            onError={handleError}
+          />
 
-      {capabilities && !capabilities.canRunInference && (
-        <div className="alert alert-danger" role="alert">
-          Neither WebGPU nor WebAssembly is available in this browser. Please use a modern Chrome,
-          Edge, Safari, or Firefox release.
-        </div>
-      )}
+          <ModelControls
+            selectedModelId={selectedModelId}
+            onSelectModel={(id) => {
+              setSelectedModelId(id)
+              setLoadedModelLabel(null)
+            }}
+            language={language}
+            onLanguageChange={setLanguage}
+            isBusy={isBusy || isDetecting}
+            isLoaded={Boolean(loadedModelLabel)}
+            loadedLabel={loadedModelLabel}
+            cacheSizeBytes={cacheSizeBytes}
+            statusMessage={statusMessage}
+            progress={progress}
+            onLoadModel={() => void handleLoadModel()}
+            onCancel={handleCancel}
+            onClearCache={() => void handleClearCache()}
+          />
 
-      <ModelControls
-        selectedModelId={selectedModelId}
-        onSelectModel={(id) => {
-          setSelectedModelId(id)
-          setLoadedModelLabel(null)
-        }}
-        language={language}
-        onLanguageChange={setLanguage}
-        isBusy={isBusy || isDetecting}
-        isLoaded={Boolean(loadedModelLabel)}
-        loadedLabel={loadedModelLabel}
-        cacheSizeBytes={cacheSizeBytes}
-        statusMessage={statusMessage}
-        progress={progress}
-        onLoadModel={() => void handleLoadModel()}
-        onCancel={handleCancel}
-        onClearCache={() => void handleClearCache()}
-      />
+          <TelemetryPanel
+            metrics={metrics}
+            fellBackToWasm={fellBackToWasm}
+            cacheSizeBytes={cacheSizeBytes}
+          />
 
-      <InputTabs
-        activeSource={activeSource}
-        onSourceChange={setActiveSource}
-        disabled={isBusy || isDetecting || (capabilities !== null && !capabilities.canRunInference)}
-        onMediaReady={(media, source, displayName) =>
-          void handleMediaReady(media, source, displayName)
-        }
-        onError={handleError}
-      />
+          <CapabilityBanner capabilities={capabilities} isDetecting={isDetecting} />
+        </aside>
 
-      {loadedMedia && (
-        <section className="card" aria-label="Loaded media summary">
-          <div className="card-header" style={{ marginBottom: 0 }}>
-            <div>
-              <strong className="mono">{loadedMedia.displayName}</strong>
-              <div className="muted">
-                {formatDisplayTimestamp(loadedMedia.decoded.durationSeconds)} · decoded from{' '}
-                {loadedMedia.decoded.originalSampleRate} Hz / {loadedMedia.decoded.originalChannels}ch
-                → 16 kHz mono
+        <main className="canvas">
+          <div className="canvas-inner">
+            {capabilities && !capabilities.canRunInference && (
+              <div className="notice notice-danger" role="alert">
+                Neither WebGPU nor WebAssembly is available in this browser.
               </div>
-            </div>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              disabled={isBusy}
-              onClick={() => void runTranscription(loadedMedia)}
-            >
-              Re-transcribe with {getModelPreset(selectedModelId).label}
-            </button>
+            )}
+
+            {warnings.length > 0 && (
+              <div className="notice notice-warn" role="status">
+                <ul>
+                  {warnings.map((warning) => (
+                    <li key={warning}>{warning}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {errorMessage && (
+              <div className="notice notice-danger" role="alert">
+                {errorMessage}
+              </div>
+            )}
+
+            {loadedMedia ? (
+              <>
+                <div className="doc-header">
+                  <div>
+                    <h2 className="doc-title">{loadedMedia.displayName}</h2>
+                    <p className="doc-meta">
+                      {formatDisplayTimestamp(loadedMedia.decoded.durationSeconds)} ·{' '}
+                      {loadedMedia.decoded.originalSampleRate} Hz /{' '}
+                      {loadedMedia.decoded.originalChannels}ch → 16 kHz mono
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={isBusy}
+                    onClick={() => void runTranscription(loadedMedia)}
+                  >
+                    Re-run with {getModelPreset(selectedModelId).label}
+                  </button>
+                </div>
+
+                {segments.length > 0 ? (
+                  <TranscriptView
+                    segments={segments}
+                    meta={exportMeta}
+                    sourceName={loadedMedia.displayName}
+                  />
+                ) : (
+                  <div className="empty-state" aria-live="polite">
+                    <p className="empty-title">
+                      {isBusy ? (statusMessage ?? 'Transcribing...') : 'Ready to transcribe'}
+                    </p>
+                    <p className="empty-desc">
+                      {isBusy
+                        ? 'Processing audio locally in a background Web Worker.'
+                        : 'Click Re-run above to generate timestamped segments.'}
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="empty-state">
+                <p className="empty-title">No transcript yet</p>
+                <p className="empty-desc">
+                  Choose an audio file, record from your microphone, or drop a short video in the
+                  left panel. Everything runs locally on your device.
+                </p>
+              </div>
+            )}
           </div>
-        </section>
-      )}
-
-      {warnings.length > 0 && (
-        <div className="alert alert-warn" role="status">
-          <ul className="alert-list">
-            {warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {errorMessage && (
-        <div className="alert alert-danger" role="alert">
-          {errorMessage}
-        </div>
-      )}
-
-      <TranscriptView
-        segments={segments}
-        meta={exportMeta}
-        sourceName={loadedMedia?.displayName ?? 'localscribe-transcript'}
-      />
-
-      <TelemetryPanel
-        metrics={metrics}
-        fellBackToWasm={fellBackToWasm}
-        cacheSizeBytes={cacheSizeBytes}
-      />
-
-      <footer className="footer-note">
-        localscribe runs 100% in your browser · No backend · No analytics · No uploads
-      </footer>
-    </main>
+        </main>
+      </div>
+    </div>
   )
 }

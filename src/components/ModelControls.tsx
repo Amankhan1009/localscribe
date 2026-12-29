@@ -19,7 +19,7 @@ interface ModelControlsProps {
 }
 
 const MULTILINGUAL_OPTIONS = [
-  { value: '', label: 'Auto-detect language' },
+  { value: '', label: 'Auto-detect' },
   { value: 'english', label: 'English' },
   { value: 'hindi', label: 'Hindi' },
   { value: 'spanish', label: 'Spanish' },
@@ -50,90 +50,90 @@ export function ModelControls({
       : null
 
   return (
-    <section className="card" aria-label="Whisper model controls">
-      <div className="card-header">
-        <h2 className="card-title">Model &amp; Offline Cache</h2>
-        <span className="muted mono">Cache: {formatBytes(cacheSizeBytes)}</span>
+    <section className="rail-section" aria-label="Model settings">
+      <div className="section-header">
+        <h2 className="section-title">Model</h2>
+        <span className="section-meta">{formatBytes(cacheSizeBytes)} cached</span>
       </div>
 
-      <div className="form-grid">
+      <div className="field">
+        <label htmlFor="model-select">Whisper checkpoint</label>
+        <select
+          id="model-select"
+          value={selectedModelId}
+          disabled={isBusy}
+          onChange={(e) => onSelectModel(e.target.value as ModelId)}
+        >
+          {MODEL_PRESETS.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label} — {item.paramsLabel}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {!preset.englishOnly && (
         <div className="field">
-          <label htmlFor="model-select">Whisper Preset (one-time download)</label>
+          <label htmlFor="language-select">Language</label>
           <select
-            id="model-select"
-            value={selectedModelId}
+            id="language-select"
+            value={language}
             disabled={isBusy}
-            onChange={(e) => onSelectModel(e.target.value as ModelId)}
+            onChange={(e) => onLanguageChange(e.target.value)}
           >
-            {MODEL_PRESETS.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label} ({item.paramsLabel})
+            {MULTILINGUAL_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
               </option>
             ))}
           </select>
         </div>
+      )}
 
-        {!preset.englishOnly && (
-          <div className="field">
-            <label htmlFor="language-select">Spoken Language</label>
-            <select
-              id="language-select"
-              value={language}
-              disabled={isBusy}
-              onChange={(e) => onLanguageChange(e.target.value)}
-            >
-              {MULTILINGUAL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
+      <div className="btn-row" style={{ marginTop: 12, justifyContent: 'space-between' }}>
         <div className="btn-row">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-sm"
             disabled={isBusy}
             onClick={onLoadModel}
           >
-            {isLoaded ? 'Reload Model' : 'Preload Model'}
+            {isLoaded ? 'Reload' : 'Preload'}
           </button>
           {isBusy && (
-            <button type="button" className="btn btn-danger" onClick={onCancel}>
+            <button type="button" className="btn btn-danger btn-sm" onClick={onCancel}>
               Cancel
             </button>
           )}
-          <button
-            type="button"
-            className="btn"
-            disabled={isBusy}
-            onClick={onClearCache}
-          >
-            Clear Cached Models
-          </button>
         </div>
+
+        <button
+          type="button"
+          className="btn-link"
+          disabled={isBusy}
+          onClick={onClearCache}
+        >
+          Clear cache
+        </button>
       </div>
 
-      <p className="muted" style={{ margin: '10px 0 0' }}>
-        {preset.summary} Repo: <span className="mono">{preset.repoId}</span>
-      </p>
-
       {loadedLabel && (
-        <div style={{ marginTop: 8 }}>
-          <span className="badge badge-ok">Ready: {loadedLabel}</span>
-        </div>
+        <p className="subtle" style={{ margin: '10px 0 0' }}>
+          <span className="status-dot" style={{ display: 'inline-block', marginRight: 6 }} />
+          {loadedLabel}
+        </p>
       )}
 
       {(statusMessage || progress) && (
         <div className="progress-wrap" aria-live="polite">
           <div className="progress-meta">
             <span>{statusMessage ?? progress?.status ?? 'Working...'}</span>
-            <span className="mono">
-              {progress?.file ? `${progress.file}` : ''}
-              {pct !== null ? ` (${pct}%)` : ''}
-            </span>
+            {(progress?.file || pct !== null) && (
+              <span className="progress-meta-file">
+                {progress?.file ?? ''}
+                {pct !== null ? ` ${pct}%` : ''}
+              </span>
+            )}
           </div>
           {pct !== null && (
             <div

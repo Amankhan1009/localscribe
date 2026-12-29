@@ -17,10 +17,10 @@ interface TranscriptViewProps {
 }
 
 const EXPORT_FORMATS: readonly { format: ExportFormat; label: string }[] = [
-  { format: 'txt', label: '.txt' },
-  { format: 'md', label: '.md' },
-  { format: 'srt', label: '.srt' },
-  { format: 'json', label: '.json' },
+  { format: 'txt', label: 'TXT' },
+  { format: 'md', label: 'MD' },
+  { format: 'srt', label: 'SRT' },
+  { format: 'json', label: 'JSON' },
 ] as const
 
 export function TranscriptView({ segments, meta, sourceName }: TranscriptViewProps) {
@@ -74,16 +74,26 @@ export function TranscriptView({ segments, meta, sourceName }: TranscriptViewPro
   }
 
   return (
-    <section className="card" aria-label="Transcript and exports">
-      <div className="card-header">
-        <h2 className="card-title">
-          Transcript ({filtered.length}
-          {query.trim() ? ` of ${segments.length}` : ''} segments)
-        </h2>
+    <div className="transcript-card" aria-label="Transcript">
+      <div className="transcript-toolbar">
+        <div className="search-wrap">
+          <input
+            id="transcript-search"
+            type="search"
+            aria-label="Search transcript"
+            placeholder={
+              query.trim()
+                ? `${filtered.length} of ${segments.length} segments`
+                : `Search ${segments.length} segments...`
+            }
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
 
         <div className="btn-row">
           <button type="button" className="btn btn-sm" onClick={() => void handleCopy()}>
-            {copied ? 'Copied!' : 'Copy Text'}
+            {copied ? 'Copied' : 'Copy'}
           </button>
           {EXPORT_FORMATS.map(({ format, label }) => (
             <button
@@ -92,40 +102,26 @@ export function TranscriptView({ segments, meta, sourceName }: TranscriptViewPro
               className="btn btn-sm"
               onClick={() => handleDownload(format)}
             >
-              Export {label}
+              {label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="field">
-        <label htmlFor="transcript-search">Search transcript</label>
-        <input
-          id="transcript-search"
-          type="search"
-          placeholder="Filter segments by keyword..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </div>
-
-      <div className="transcript-list">
+      <div className="transcript-body">
         {filtered.length === 0 ? (
-          <p className="muted" style={{ margin: '6px 0 0' }}>
-            No segments match &ldquo;{query}&rdquo;.
+          <p className="muted" style={{ padding: '18px 22px', margin: 0 }}>
+            No matches for &ldquo;{query}&rdquo;.
           </p>
         ) : (
           filtered.map((segment, index) => (
             <div key={`${segment.start}-${index}`} className="segment-row">
-              <span className="segment-time">
-                {formatDisplayTimestamp(segment.start)}
-                {segment.end !== null ? ` – ${formatDisplayTimestamp(segment.end)}` : ''}
-              </span>
+              <span className="segment-time">{formatDisplayTimestamp(segment.start)}</span>
               <p className="segment-text">{segment.text}</p>
             </div>
           ))
         )}
       </div>
-    </section>
+    </div>
   )
 }

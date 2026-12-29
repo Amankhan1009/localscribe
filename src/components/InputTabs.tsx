@@ -105,41 +105,41 @@ export function InputTabs({
     activeSource === 'video' ? VIDEO_EXTENSIONS.join(',') : AUDIO_EXTENSIONS.join(',')
 
   return (
-    <section className="card" aria-label="Local input source">
-      <div className="card-header">
-        <h2 className="card-title">1. Choose Local Input (Zero Upload)</h2>
+    <section className="rail-section" aria-label="Audio input">
+      <div className="section-header">
+        <h2 className="section-title">Input</h2>
       </div>
 
-      <div className="tabs" role="tablist" aria-label="Input mode">
+      <div className="segmented" role="tablist" aria-label="Input source">
         <button
           type="button"
           role="tab"
           aria-selected={activeSource === 'file'}
-          className="tab-btn"
+          className="seg-btn"
           disabled={isRecordingActive}
           onClick={() => onSourceChange('file')}
         >
-          Audio File
+          Audio
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeSource === 'mic'}
-          className="tab-btn"
+          className="seg-btn"
           disabled={disabled && !isRecordingActive}
           onClick={() => onSourceChange('mic')}
         >
-          Live Microphone
+          Mic
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeSource === 'video'}
-          className="tab-btn"
+          className="seg-btn"
           disabled={isRecordingActive}
           onClick={() => onSourceChange('video')}
         >
-          Short Video
+          Video
         </button>
       </div>
 
@@ -175,37 +175,40 @@ export function InputTabs({
               onChange={(e) => {
                 const file = e.target.files?.[0] ?? null
                 handleFilePick(file, activeSource)
-                // Reset so selecting the same file again still triggers onChange.
                 e.target.value = ''
               }}
             />
-            <p style={{ margin: 0, fontWeight: 600 }}>
+            <p className="dropzone-title">
               {activeSource === 'video'
-                ? 'Drop a short video here or click to browse'
-                : 'Drop an audio file here or click to browse'}
+                ? 'Choose or drop a video file'
+                : 'Choose or drop an audio file'}
             </p>
-            <p className="muted" style={{ margin: '6px 0 0' }}>
+            <p className="dropzone-hint">
               {activeSource === 'video'
-                ? `Formats: ${VIDEO_EXTENSIONS.join(', ')} · Max ${INPUT_LIMITS.videoMaxBytes / (1024 * 1024)} MB / ${INPUT_LIMITS.videoMaxSeconds / 60} min (audio track extracted locally only)`
-                : `Formats: ${AUDIO_EXTENSIONS.join(', ')} · Max ${INPUT_LIMITS.audioMaxBytes / (1024 * 1024)} MB / ${INPUT_LIMITS.audioMaxSeconds / 60} min`}
+                ? `${VIDEO_EXTENSIONS.join(' · ')} · up to ${INPUT_LIMITS.videoMaxBytes / (1024 * 1024)} MB / ${INPUT_LIMITS.videoMaxSeconds / 60} min`
+                : `${AUDIO_EXTENSIONS.join(' · ')} · up to ${INPUT_LIMITS.audioMaxBytes / (1024 * 1024)} MB / ${INPUT_LIMITS.audioMaxSeconds / 60} min`}
             </p>
           </div>
         </div>
       )}
 
       {activeSource === 'mic' && (
-        <div role="tabpanel" className="mic-panel">
-          <div>
-            <div className="mic-timer">
-              {recorderState === 'recording' && <span className="dot-live" aria-hidden="true" />}
+        <div
+          role="tabpanel"
+          className={`mic-box ${recorderState === 'recording' ? 'mic-box-live' : ''}`}
+        >
+          <div className="mic-top">
+            <span className="mic-timer">
+              {recorderState === 'recording' && (
+                <span className="status-dot status-dot-live" aria-hidden="true" />
+              )}
               {formatDisplayTimestamp(elapsedSeconds)}
-            </div>
-            <div className="muted">
-              {recorderState === 'idle' &&
-                `Ready · Max ${INPUT_LIMITS.micMaxSeconds / 60} min per session`}
-              {recorderState === 'recording' && 'Recording locally in browser memory...'}
+            </span>
+            <span className="mic-status">
+              {recorderState === 'idle' && `Max ${INPUT_LIMITS.micMaxSeconds / 60} min`}
+              {recorderState === 'recording' && 'Recording'}
               {recorderState === 'paused' && 'Paused'}
-            </div>
+            </span>
           </div>
 
           <div className="btn-row">
@@ -213,21 +216,22 @@ export function InputTabs({
               <button
                 type="button"
                 className="btn btn-primary"
+                style={{ width: '100%' }}
                 disabled={disabled}
                 onClick={() => void handleStartMic()}
               >
-                Start Recording
+                Start recording
               </button>
             )}
 
             {recorderState === 'recording' && (
-              <button type="button" className="btn" onClick={() => getRecorder().pause()}>
+              <button type="button" className="btn btn-sm" onClick={() => getRecorder().pause()}>
                 Pause
               </button>
             )}
 
             {recorderState === 'paused' && (
-              <button type="button" className="btn" onClick={() => getRecorder().resume()}>
+              <button type="button" className="btn btn-sm" onClick={() => getRecorder().resume()}>
                 Resume
               </button>
             )}
@@ -236,12 +240,12 @@ export function InputTabs({
               <>
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn btn-primary btn-sm"
                   onClick={() => void handleStopMic()}
                 >
-                  Stop &amp; Transcribe
+                  Stop &amp; transcribe
                 </button>
-                <button type="button" className="btn btn-danger" onClick={handleCancelMic}>
+                <button type="button" className="btn btn-danger btn-sm" onClick={handleCancelMic}>
                   Discard
                 </button>
               </>

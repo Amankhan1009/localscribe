@@ -15,67 +15,76 @@ export function TelemetryPanel({
   const summary = metrics ? summarizeMetrics(metrics) : null
 
   return (
-    <section className="card" aria-label="Inference telemetry and privacy proof">
-      <div className="card-header">
-        <h2 className="card-title">Telemetry &amp; Privacy Proof</h2>
-        {fellBackToWasm && <span className="badge badge-warn">WebGPU fell back to WASM</span>}
-      </div>
-
-      {metrics && summary ? (
-        <div className="metrics-grid">
-          <div className="metric-box">
-            <div className="metric-label">Input Source</div>
-            <div className="metric-value">{metrics.inputSource.toUpperCase()}</div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Backend Used</div>
-            <div className="metric-value">{metrics.backend.toUpperCase()}</div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Model / Dtype</div>
-            <div className="metric-value">
-              {metrics.modelId} · {metrics.dtypeLabel}
-            </div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Model Load Time</div>
-            <div className="metric-value">{summary.modelLoadLabel}</div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Audio Duration</div>
-            <div className="metric-value">
-              {formatDisplayTimestamp(metrics.audioDurationSeconds)}
-            </div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Inference Time</div>
-            <div className="metric-value">{summary.inferenceLabel}</div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Real-Time Factor</div>
-            <div className="metric-value">{summary.rtfLabel}</div>
-          </div>
-          <div className="metric-box">
-            <div className="metric-label">Cache Size</div>
-            <div className="metric-value">{summary.cacheSizeLabel}</div>
-          </div>
-        </div>
-      ) : (
-        <p className="muted" style={{ margin: 0 }}>
-          Run a transcription to measure real load time, inference duration, and Real-Time Factor
-          (RTF = inference time / audio duration).{' '}
-          {cacheSizeBytes !== null && (
-            <span className="mono">
-              Current cache: {(cacheSizeBytes / (1024 * 1024)).toFixed(1)} MB
+    <section className="rail-section" aria-label="Run details">
+      <details className="disclosure" open={Boolean(metrics)}>
+        <summary>
+          <span className="section-title">Run details</span>
+          <span className="section-meta">
+            {summary ? summary.inferenceLabel : '—'}{' '}
+            <span className="disclosure-chevron" aria-hidden="true">
+              ▸
             </span>
-          )}
-        </p>
-      )}
+          </span>
+        </summary>
 
-      <p className="muted" style={{ margin: '12px 0 0' }}>
-        <strong>Zero-upload check:</strong> Once a model is cached, open DevTools → Network (or
-        turn off Wi-Fi) and transcribe again. Zero audio bytes leave your device.
-      </p>
+        <div className="disclosure-body">
+          {fellBackToWasm && (
+            <div className="notice notice-warn" style={{ marginBottom: 8 }}>
+              WebGPU unavailable — ran on WASM (CPU).
+            </div>
+          )}
+
+          {metrics && summary ? (
+            <div className="kv-list">
+              <div className="kv-row">
+                <span className="kv-key">Source</span>
+                <span className="kv-val">{metrics.inputSource}</span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">Backend</span>
+                <span className="kv-val">{metrics.backend.toUpperCase()}</span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">Model</span>
+                <span className="kv-val">
+                  {metrics.modelId} ({metrics.dtypeLabel})
+                </span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">Model load</span>
+                <span className="kv-val">{summary.modelLoadLabel}</span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">Audio</span>
+                <span className="kv-val">
+                  {formatDisplayTimestamp(metrics.audioDurationSeconds)}
+                </span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">Inference</span>
+                <span className="kv-val">{summary.inferenceLabel}</span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">RTF</span>
+                <span className="kv-val">{summary.rtfLabel}</span>
+              </div>
+              <div className="kv-row">
+                <span className="kv-key">Cache</span>
+                <span className="kv-val">{summary.cacheSizeLabel}</span>
+              </div>
+            </div>
+          ) : (
+            <p className="subtle" style={{ margin: 0 }}>
+              Metrics appear after a run.
+              {cacheSizeBytes !== null && ` Cache: ${(cacheSizeBytes / (1024 * 1024)).toFixed(1)} MB.`}
+            </p>
+          )}
+
+          <p className="subtle" style={{ margin: '10px 0 0' }}>
+            Processed locally in browser memory. Audio never leaves this device.
+          </p>
+        </div>
+      </details>
     </section>
   )
 }

@@ -9,8 +9,11 @@ interface CapabilityBannerProps {
 export function CapabilityBanner({ capabilities, isDetecting }: CapabilityBannerProps) {
   if (isDetecting) {
     return (
-      <section className="card" aria-live="polite">
-        <div className="muted">Probing WebGPU, WebAssembly, and local storage capacity...</div>
+      <section className="rail-section" aria-live="polite">
+        <div className="section-title">System</div>
+        <p className="subtle" style={{ margin: '6px 0 0' }}>
+          Checking WebGPU, WebAssembly, and storage...
+        </p>
       </section>
     )
   }
@@ -20,51 +23,72 @@ export function CapabilityBanner({ capabilities, isDetecting }: CapabilityBanner
   }
 
   const recommendedPreset = getModelPreset(capabilities.recommendedModelId)
+  const hasNotes = capabilities.notes.length > 0
 
   return (
-    <section className="card" aria-label="Device capabilities">
-      <div className="card-header">
-        <h2 className="card-title">Device Capability Check</h2>
-        <span className="muted">
-          Recommended: <strong>{recommendedPreset.label}</strong> on{' '}
-          <span className="mono">{capabilities.recommendedBackend.toUpperCase()}</span>
-        </span>
-      </div>
-
-      <div className="badge-row">
-        <span className={`badge ${capabilities.webgpuAvailable ? 'badge-ok' : 'badge-warn'}`}>
-          WebGPU: {capabilities.webgpuAvailable ? 'Available' : 'Fallback to WASM'}
-        </span>
-        {capabilities.webgpuAvailable && (
-          <span className={`badge ${capabilities.hasShaderF16 ? 'badge-ok' : 'badge-warn'}`}>
-            shader-f16: {capabilities.hasShaderF16 ? 'Yes' : 'No (fp32 fallback)'}
+    <section className="rail-section" aria-label="System capabilities">
+      <details className="disclosure" open={hasNotes || !capabilities.webgpuAvailable}>
+        <summary>
+          <span className="section-title">System</span>
+          <span className="section-meta">
+            {capabilities.recommendedBackend.toUpperCase()}{' '}
+            <span className="disclosure-chevron" aria-hidden="true">
+              ▸
+            </span>
           </span>
-        )}
-        <span
-          className={`badge ${capabilities.threadedWasmAvailable ? 'badge-ok' : 'badge-warn'}`}
-        >
-          WASM Threads: {capabilities.threadedWasmAvailable ? 'Multi-threaded' : 'Single-threaded'}
-        </span>
-        <span className="badge">
-          Free Storage:{' '}
-          {capabilities.storageAvailableMB !== null
-            ? `${capabilities.storageAvailableMB} MB`
-            : 'Unavailable'}
-        </span>
-        {capabilities.adapterLabel && (
-          <span className="badge mono">{capabilities.adapterLabel}</span>
-        )}
-      </div>
+        </summary>
 
-      {capabilities.notes.length > 0 && (
-        <div className="alert alert-warn">
-          <ul className="alert-list">
-            {capabilities.notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
+        <div className="disclosure-body">
+          <div className="kv-list">
+            <div className="kv-row">
+              <span className="kv-key">Acceleration</span>
+              <span className="kv-val">
+                {capabilities.webgpuAvailable ? 'WebGPU' : 'WASM (CPU)'}
+              </span>
+            </div>
+            {capabilities.webgpuAvailable && (
+              <div className="kv-row">
+                <span className="kv-key">shader-f16</span>
+                <span className="kv-val">{capabilities.hasShaderF16 ? 'Supported' : 'Fallback fp32'}</span>
+              </div>
+            )}
+            <div className="kv-row">
+              <span className="kv-key">WASM threads</span>
+              <span className="kv-val">
+                {capabilities.threadedWasmAvailable ? 'Multi-threaded' : 'Single-threaded'}
+              </span>
+            </div>
+            <div className="kv-row">
+              <span className="kv-key">Free storage</span>
+              <span className="kv-val">
+                {capabilities.storageAvailableMB !== null
+                  ? `${capabilities.storageAvailableMB} MB`
+                  : 'Unknown'}
+              </span>
+            </div>
+            {capabilities.adapterLabel && (
+              <div className="kv-row">
+                <span className="kv-key">GPU</span>
+                <span className="kv-val">{capabilities.adapterLabel}</span>
+              </div>
+            )}
+            <div className="kv-row">
+              <span className="kv-key">Default model</span>
+              <span className="kv-val">{recommendedPreset.label}</span>
+            </div>
+          </div>
+
+          {hasNotes && (
+            <div className="notice notice-warn" style={{ marginTop: 10 }}>
+              <ul>
+                {capabilities.notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-      )}
+      </details>
     </section>
   )
 }
