@@ -23,7 +23,7 @@ Because `localscribe` has **zero backend** and **zero Functions/SSR**, Cloudflar
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Node version:** Pin an LTS version (e.g., `22`) and verify parity with GitHub Actions CI before deploying (local machine is on Node `v26.5.0`).
-- **Resolution path verified (Step 16):** `curl -sI https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.asyncify.wasm` returned **`HTTP/2 200`**, `access-control-allow-origin: *`, `cross-origin-resource-policy: cross-origin`, and `immutable` 1-year caching. Pointing `env.backends.onnx.wasm.wasmPaths` to that exact pinned version (and excluding the duplicate local `.wasm` from `dist/assets/`) reduces `dist/` under Cloudflare Pages' 25 MiB limit while keeping `$0` unlimited bandwidth!
+- **Resolution verified (Step 17):** `src/worker/whisper.worker.ts` sets `env.useWasmCache = true` and `env.backends.onnx.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'`, `vite.config.ts` strips the duplicate `27.4 MiB` `.wasm` asset via `stripBundledOrtWasm()`, and `public/_headers` allows `https://cdn.jsdelivr.net`. Total `dist/assets/` shrank from **~28.5 MB** to **~852 KB** (`141 ms` build)!
 
 ---
 

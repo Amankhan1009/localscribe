@@ -31,7 +31,7 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] First live M5 WebGPU mic test verified (`17.24 s` cold load, `0.07x RTF / 14.9x real-time`, `165.6 MB` cache, `apple • metal-3`, multi-threaded WASM active).
   - [x] Offline DevTools test verified (`1.08 s` warm load, `473 ms` inference on `10 s` clip, **`0.05x RTF / 22.0x real-time`**, `0` uploads). *(Re-capture screenshot with empty Network filter box + true Wi-Fi off for README.)*
   - [x] Strict CSP + security headers (`public/_headers`, `362efb0`) + verified jsDelivr serves pinned `onnxruntime-web@1.31.1` WASM (`HTTP/2 200`, `CORP: cross-origin`).
-  - [ ] Wire `env.backends.onnx.wasm.wasmPaths` + exclude duplicate 28.7 MB `.wasm` from `dist/` + add `https://cdn.jsdelivr.net` to CSP *(Step 17)*.
+  - [x] Wire `env.backends.onnx.wasm.wasmPaths` + strip duplicate 27.4 MiB `.wasm` from `dist/` + allow `https://cdn.jsdelivr.net` in CSP (`dist/assets/` down to **~852 KB**, `141 ms` build!). *(Pending commit/push.)*
   - [ ] Optional PWA / Service Worker offline app-shell caching.
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
 - [ ] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking**

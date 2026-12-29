@@ -12,6 +12,13 @@ import type { WorkerInMessage, WorkerOutMessage } from './protocol'
 // Never probe the static host for local model files; persist HF weights in Cache API.
 env.allowLocalModels = false
 env.useBrowserCache = true
+env.useWasmCache = true
+
+// Pinned to match @huggingface/transformers@4.4.0's onnxruntime-web dependency (1.31.1)
+// so dist/ stays well under Cloudflare Pages' 25 MiB per-file static asset limit.
+if (env.backends?.onnx?.wasm) {
+  env.backends.onnx.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'
+}
 
 const TRANSFORMERS_CACHE_NAME = 'transformers-cache'
 const DEFAULT_CHUNK_LENGTH_S = 30

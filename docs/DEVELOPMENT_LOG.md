@@ -142,3 +142,11 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Verified `dist/_headers` (`621 B`) copied by `vite build` (327 ms).
 - Verified `cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.asyncify.wasm` returns **`HTTP/2 200`** with `CORS: *`, `CORP: cross-origin`, and 1-year `immutable` cache — unblocking `$0` Cloudflare Pages hosting!
 - **Commit:** `362efb0` — `chore(security): add strict CSP, COOP/COEP, and security headers` (pushed to `origin/main`).
+- **Docs Commit:** `8948240` — `docs: record strict CSP headers and verified jsDelivr WASM resolution`.
+
+### Step 17 — Externalize Pinned ORT WASM Runtime (`dist/` < 1 MB)
+- Updated `src/worker/whisper.worker.ts` to set `env.useWasmCache = true` and `wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'`.
+- Added `stripBundledOrtWasm()` Vite build plugin in `vite.config.ts` to remove the duplicate `27.4 MiB` `.wasm` file from `dist/assets/`.
+- Updated `public/_headers` CSP to allow `https://cdn.jsdelivr.net` in `script-src` and `connect-src`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 22 files), `vitest run` (**30/30 passed** in 100 ms), and `vite build` (**141 ms**).
+- **`dist/assets/` total dropped to ~852 KB:** `index-*.css` (`6.3 KB`), `index-*.js` (`248 KB`), `whisper.worker-*.js` (`598 KB`).

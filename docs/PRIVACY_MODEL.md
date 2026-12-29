@@ -10,7 +10,9 @@
 
 ## 2. Expected Network Activity
 
-The **only** intended outbound network traffic is the **one-time download** of quantized Whisper model weights and tokenizer/config files from Hugging Face Hub when a model is not yet in the browser's Cache API.
+The **only** intended outbound network traffic is:
+1. The **one-time download** of quantized Whisper model weights and tokenizer/config files from Hugging Face Hub when a model is not yet in the browser's Cache API.
+2. The **one-time download** of the pinned `onnxruntime-web@1.31.1` WASM runtime binary/factory from `cdn.jsdelivr.net` (cached automatically in `'transformers-cache'` via `env.useWasmCache = true`), used so `dist/` stays well below Cloudflare Pages' 25 MiB per-file limit.
 
 | Event | Network Requests Expected | Audio Data Sent? |
 | :--- | :--- | :--- |
@@ -34,7 +36,7 @@ The **only** intended outbound network traffic is the **one-time download** of q
 
 ### Planned (Phases 4–9)
 - [x] Pre-decode video duration probe + `URL.revokeObjectURL()` + guaranteed `AudioContext.close()` cleanup (`src/media/audioDecode.ts`, `d413a9b`).
-- [x] Strict **Content Security Policy (CSP)** + security headers in `public/_headers` (`362efb0`), verified copied to `dist/_headers` (`621 B`). *(Add `https://cdn.jsdelivr.net` in Step 17 when pointing `wasmPaths` to pinned `onnxruntime-web@1.31.1` for Cloudflare Pages.)*
+- [x] Strict **Content Security Policy (CSP)** + security headers in `public/_headers` (`362efb0`), updated with pinned `https://cdn.jsdelivr.net` origin for `onnxruntime-web@1.31.1` WASM runtime (Step 17).
 - [x] Security headers in `public/_headers` (`362efb0`): `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy: camera=(), geolocation=(), microphone=(self)`.
 - [x] Guaranteed microphone track cleanup (`track.stop()`) in every exit path (`stop`, `cancel`, `onerror`, constructor failure) via `src/media/micRecorder.ts` (`c83322a`).
 - [x] Worker-side cache inspection & clear handler (`clear-cache` disposes pipeline and deletes `'transformers-cache'` in `src/worker/whisper.worker.ts`, `ab4c133`); UI button wired in Phase 6.
