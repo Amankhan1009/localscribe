@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AudioPlayerBar } from './components/AudioPlayerBar'
 import { CapabilityBanner } from './components/CapabilityBanner'
 import { InputTabs } from './components/InputTabs'
 import { ModelControls } from './components/ModelControls'
@@ -10,6 +11,7 @@ import type { InputSource } from './core/guardrails'
 import { DEFAULT_MODEL_ID, getModelPreset, type ModelId } from './core/models'
 import type { InferenceMetrics } from './core/telemetry'
 import { decodeMediaToWhisperAudio, type DecodedWhisperAudio } from './media/audioDecode'
+import { encodePcmToWavBlob } from './media/wavEncode'
 import { WhisperWorkerClient } from './worker/client'
 import type { ModelProgressPayload } from './worker/protocol'
 
@@ -17,10 +19,30 @@ interface LoadedMedia {
   source: InputSource
   displayName: string
   decoded: DecodedWhisperAudio
+  audioUrl: string
+  downloadFilename: string
+  downloadLabel: string
+}
+
+function buildAudioDownloadFilename(displayName: string, source: InputSource): string {
+  const safeBase = displayName
+    .trim()
+    .replace(/\.[^/.]+$/, '')
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+
+  if (source === 'file') {
+    const extMatch = displayName.trim().toLowerCase().match(/(\.[a-z0-9]+)$/)
+    return `${safeBase || 'localscribe-audio'}${extMatch ? extMatch[1] : '.wav'}`
+  }
+  return `${safeBase || 'localscribe-audio'}.wav`
 }
 
 export default function App() {
   const clientRef = useRef<WhisperWorkerClient | null>(null)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const activeAudioUrlRef = useRef<string | null>(null)
 
   const [capabilities, setCapabilities] = useState<DeviceCapabilities | null>(null)
   const [isDetecting, setIsDetecting] = useState(true)
@@ -78,6 +100,10 @@ export default function App() {
       clientRef.current?.dispose()
       // Reset ref so React 19 StrictMode remounts create a fresh worker cleanly.
       clientRef.current = null
+      if (activeAudioUrlRef.current) {
+        URL.revokeObjectURL(activeAudioUrlRef.current)
+        activeAudioUrlRef.current = null
+      }
     }
   }, [getClient])
 
@@ -171,7 +197,25 @@ export default function App() {
         backend: preferredBackend,
         fileName: displayName,
       })
-      const nextLoaded: LoadedMedia = { source, displayName, decoded }
+
+      // Use original file for audio uploads; encode universal 16 kHz WAV for mic recordings
+      // and video-extracted audio (fixes WebM duration/seeking quirks in <audio>).
+      const playbackBlob =
+        source === 'file' ? media : encodePcmToWavBlob(decoded.pcm, decoded.sampleRate)
+      const audioUrl = URL.createObjectURL(playbackBlob)
+      if (activeAudioUrlRef.current) {
+        URL.revokeObjectURL(activeAudioUrlRef.current)
+      }
+      activeAudioUrlRef.current = audioUrl
+
+      const nextLoaded: LoadedMedia = {
+        source,
+        displayName,
+        decoded,
+        audioUrl,
+        downloadFilename: buildAudioDownloadFilename(displayName, source),
+        downloadLabel: source === 'file' ? 'Download audio' : 'Download WAV',
+      }
       setLoadedMedia(nextLoaded)
       setWarnings(decoded.warnings)
       await runTranscription(nextLoaded)
@@ -204,6 +248,15 @@ export default function App() {
       setIsBusy(false)
     }
   }
+
+  const handleSeek = useCallback((seconds: number) => {
+    const el = audioRef.current
+    if (!el || !Number.isFinite(seconds) || seconds < 0) return
+    el.currentTime = seconds
+    void el.play().catch(() => {
+      // Autoplay might be blocked; seeking still updates the playhead cleanly.
+    })
+  }, [])
 
   const exportMeta = {
     sourceName: loadedMedia?.displayName,
@@ -321,11 +374,19 @@ export default function App() {
                   </button>
                 </div>
 
+                <AudioPlayerBar
+                  audioRef={audioRef}
+                  audioUrl={loadedMedia.audioUrl}
+                  downloadFilename={loadedMedia.downloadFilename}
+                  downloadLabel={loadedMedia.downloadLabel}
+                />
+
                 {segments.length > 0 ? (
                   <TranscriptView
                     segments={segments}
                     meta={exportMeta}
                     sourceName={loadedMedia.displayName}
+                    onSeek={handleSeek}
                   />
                 ) : (
                   <div className="empty-state" aria-live="polite">

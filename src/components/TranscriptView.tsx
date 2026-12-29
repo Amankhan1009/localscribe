@@ -14,6 +14,7 @@ interface TranscriptViewProps {
   segments: readonly TranscriptSegment[]
   meta: TranscriptExportMeta
   sourceName: string
+  onSeek?: (seconds: number) => void
 }
 
 const EXPORT_FORMATS: readonly { format: ExportFormat; label: string }[] = [
@@ -23,7 +24,7 @@ const EXPORT_FORMATS: readonly { format: ExportFormat; label: string }[] = [
   { format: 'json', label: 'JSON' },
 ] as const
 
-export function TranscriptView({ segments, meta, sourceName }: TranscriptViewProps) {
+export function TranscriptView({ segments, meta, sourceName, onSeek }: TranscriptViewProps) {
   const [query, setQuery] = useState('')
   const [copied, setCopied] = useState(false)
   const copyTimerRef = useRef<number | null>(null)
@@ -116,7 +117,18 @@ export function TranscriptView({ segments, meta, sourceName }: TranscriptViewPro
         ) : (
           filtered.map((segment, index) => (
             <div key={`${segment.start}-${index}`} className="segment-row">
-              <span className="segment-time">{formatDisplayTimestamp(segment.start)}</span>
+              {onSeek ? (
+                <button
+                  type="button"
+                  className="segment-time segment-time-btn"
+                  title="Jump audio to this timestamp"
+                  onClick={() => onSeek(segment.start)}
+                >
+                  {formatDisplayTimestamp(segment.start)}
+                </button>
+              ) : (
+                <span className="segment-time">{formatDisplayTimestamp(segment.start)}</span>
+              )}
               <p className="segment-text">{segment.text}</p>
             </div>
           ))

@@ -54,6 +54,7 @@
 | `src/core/telemetry.ts` | Done (`d879feb`) | Safe `RTF` (`inferenceMs / 1000 / audioDurationSeconds`) math and byte/duration/speed formatters |
 | `src/media/audioDecode.ts` | Done (`d413a9b`) | Safe pre-decode guardrails, best-effort `<video preload="metadata">` duration probe with URL cleanup, `AudioContext.close()` in `finally`, and `OfflineAudioContext` resampling to 16 kHz mono `Float32Array` |
 | `src/media/micRecorder.ts` | Done (`c83322a`) | `MediaRecorder` wrapper with cross-browser MIME negotiation, pause/resume-accurate timer, 15-min auto-stop, permission error mapping, and guaranteed `track.stop()` cleanup |
+| `src/media/wavEncode.ts` | Done (pending push) | Pure 16-bit PCM WAV encoder for universal playback/seeking and downloading mic recordings & video-extracted audio (`tests/wavEncode.test.ts`) |
 | `src/worker/protocol.ts` | Done (`ab4c133`) | Discriminated union request/response message protocol between UI thread and Whisper worker |
 | `src/worker/whisper.worker.ts` | Done (`ab4c133`) | Dedicated ES module worker running `@huggingface/transformers` Whisper (`WebGPU` -> `WASM` fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, Cache API size/clear) |
 | `src/worker/client.ts` | Done (`aa10c4e`) | Main-thread RPC-style client managing lazy worker creation, `requestId` correlation, cloned transferable `ArrayBuffer` sends, crash handling, and instant `worker.terminate()` cancel |

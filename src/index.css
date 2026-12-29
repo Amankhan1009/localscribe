@@ -611,6 +611,30 @@ summary:focus-visible,
   padding-left: 16px;
 }
 
+/* ---------- Audio Player Bar ---------- */
+
+.audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.audio-el {
+  flex: 1 1 240px;
+  height: 36px;
+  min-width: 0;
+}
+
+.audio-download {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 /* ---------- Transcript Canvas ---------- */
 
 .doc-header {
@@ -689,6 +713,22 @@ summary:focus-visible,
   color: var(--ink-tertiary);
   padding-top: 2px;
   white-space: nowrap;
+}
+
+.segment-time-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 0 0;
+  text-align: left;
+  cursor: pointer;
+  align-self: start;
+  transition: color 100ms ease;
+}
+
+.segment-time-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .segment-text {

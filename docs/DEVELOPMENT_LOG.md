@@ -166,3 +166,9 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Deployed `main` via **Cloudflare Workers Static Assets** (`Build #4ce8507f`, Node `22.24.0`, `2s` build, `$0` static requests).
 - Enabled public Production route: **`https://localscribe.amankhan34356.workers.dev`** (left Cloudflare Zero Trust Access OFF to preserve zero-login access).
 - Verified via `curl -sI`: **`HTTP/2 200`** with all 7 security/isolation headers active (`CSP`, `COOP: same-origin`, `COEP: credentialless`, `Permissions-Policy`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`).
+- Verified live HTTPS transcription and true Wi-Fi-OFF offline recording/transcription on `https://localscribe.amankhan34356.workers.dev` (Chrome, Apple Silicon M5 WebGPU).
+
+### UI Redesign & Audio Playback / WAV Download
+- Redesigned UI into a calm 2-column desktop studio (`52px` top bar, `332px` control rail, editorial transcript canvas) with warm neutral light/dark palette (`prefers-color-scheme`), tabular monospace timestamps, and collapsible `System` / `Run details` tables.
+- Added pure 16-bit PCM WAV encoder (`src/media/wavEncode.ts` + 3 unit tests in `tests/wavEncode.test.ts`), `AudioPlayerBar.tsx` with local playback + `Download audio` / `Download WAV`, guaranteed `URL.revokeObjectURL()` cleanup, and clickable transcript timestamps that seek playback directly.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 25 files), `vitest run` (**33/33 passed** in 110 ms), and `vite build` (**150 ms**, ~859 KB `dist/assets/`).
