@@ -63,4 +63,13 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - **Commit:** `d879feb` — `feat(core): add transcript exporters, RTF telemetry math, and unit tests` (pushed to `origin/main`).
 
 ### Documentation Organization (`docs/`)
-- Kept `README.md` at repository root and organized the remaining 7 living docs cleanly inside `docs/`.
+- Kept `README.md` at repository root and organized the remaining 7 living docs cleanly inside `docs/` (`897b672`), added `docs/README.md` (`ae824aa`), and linked status directly from root `README.md` (`a642fac`).
+
+---
+
+## 2026-12-29 — Phase 4: Audio, Live Mic & Video-Audio Ingestion
+
+### Step 9 — Audio & Short Video Decoding (`src/media/audioDecode.ts`)
+- Implemented pre-decode file/video validation using `guardrails.ts`, best-effort `<video preload="metadata">` duration probing with guaranteed `URL.revokeObjectURL()` cleanup, `AudioContext.close()` in `finally`, fast-path copy for existing 16 kHz mono buffers, and `OfflineAudioContext` resampling to standalone `Float32Array`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 13 files), `vitest run` (**30/30 passed** in 95 ms), and `vite build` (65 ms).
+- **Commit:** `d413a9b` — `feat(media): add safe audio and video-audio decoder to 16kHz mono PCM` (pushed to `origin/main`).

@@ -52,7 +52,8 @@
 | `src/core/capabilities.ts` | Done (`7a5791e`) | Dependency-injected capability report builder + browser probe for WebGPU, `shader-f16`, WASM, cross-origin isolation, and storage quota |
 | `src/core/exporters.ts` | Done (`d879feb`) | Timestamp formatters (`MM:SS`, SRT `HH:MM:SS,mmm` integer-ms rounding), `.txt`/`.md`/`.srt`/`.json` exporters, filename sanitizer |
 | `src/core/telemetry.ts` | Done (`d879feb`) | Safe `RTF` (`inferenceMs / 1000 / audioDurationSeconds`) math and byte/duration/speed formatters |
-| `src/media/` | Pending (Phase 4) | Audio/video decoding to 16 kHz mono `Float32Array` + `MediaRecorder` mic wrapper with strict resource cleanup |
+| `src/media/audioDecode.ts` | Done (`d413a9b`) | Safe pre-decode guardrails, best-effort `<video preload="metadata">` duration probe with URL cleanup, `AudioContext.close()` in `finally`, and `OfflineAudioContext` resampling to 16 kHz mono `Float32Array` |
+| `src/media/micRecorder.ts` | Pending (Phase 4 Step 10) | `MediaRecorder` wrapper with start/pause/resume/stop, elapsed timer, permission error mapping, and guaranteed `track.stop()` cleanup |
 | `src/worker/` | Pending (Phase 5) | Typed UI <-> Worker protocol + dedicated ES module worker running `@huggingface/transformers` |
 | `src/components/` | Pending (Phase 6) | Focused React UI components styled with minimal custom CSS tokens |
 | `tests/` | Partial (Phase 3 done) | Vitest unit tests (`guardrails`, `capabilities`, `exporters`, `telemetry`) |

@@ -33,9 +33,10 @@ The **only** intended outbound network traffic is the **one-time download** of q
 - [x] Strict TypeScript mode (`noUnusedLocals`, `noUnusedParameters`, `erasableSyntaxOnly`, `verbatimModuleSyntax`) + `oxlint`.
 
 ### Planned (Phases 4–9)
+- [x] Pre-decode video duration probe + `URL.revokeObjectURL()` + guaranteed `AudioContext.close()` cleanup (`src/media/audioDecode.ts`, `d413a9b`).
 - [ ] Strict **Content Security Policy (CSP)** restricting `default-src`, `script-src`, and `connect-src` (in `public/_headers` and verified against Hugging Face model redirects + ONNX Runtime WASM).
 - [ ] Security headers in `public/_headers`: `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy` (camera/geolocation disabled; microphone allowed for `self` only).
-- [ ] Guaranteed media resource cleanup (`track.stop()`, `AudioContext.close()`, `URL.revokeObjectURL()`) inside `try/finally` blocks.
+- [ ] Guaranteed microphone track cleanup (`track.stop()`) inside `finally`/cleanup (`src/media/micRecorder.ts`, Phase 4 Step 10).
 - [ ] Explicit **Clear Cached Models** button so users control on-disk model storage.
 - [ ] Optional PWA / Service Worker offline app-shell caching (Phase 7).
 

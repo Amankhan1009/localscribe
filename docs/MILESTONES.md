@@ -14,9 +14,9 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - `src/core/capabilities.ts` + `tests/capabilities.test.ts` (6 tests)
   - `src/core/exporters.ts` + `src/core/telemetry.ts` + `tests/exporters.test.ts` (7 tests) + `tests/telemetry.test.ts` (5 tests)
   - Total verified: **30/30 Vitest tests**, `tsc -b --noEmit` 0 errors, `oxlint` 0 warnings/errors.
-- [ ] **Phase 4 — Audio, Live Mic & Video-Audio Ingestion** *(Next)*
-  - `src/media/audioDecode.ts` (audio + short video -> 16 kHz mono `Float32Array`, codec/no-audio errors, cleanup)
-  - `src/media/micRecorder.ts` (`MediaRecorder` start/pause/resume/stop, timer, permission handling, guaranteed `track.stop()`)
+- [ ] **Phase 4 — Audio, Live Mic & Video-Audio Ingestion** *(In progress)*
+  - [x] `src/media/audioDecode.ts` (`d413a9b`) — audio + short video -> 16 kHz mono `Float32Array`, codec/no-audio errors, `AudioContext.close()` & `URL.revokeObjectURL()` cleanup.
+  - [ ] `src/media/micRecorder.ts` *(Step 10)* — `MediaRecorder` start/pause/resume/stop, timer, permission handling, guaranteed `track.stop()`.
 - [ ] **Phase 5 — Web Worker & On-Device Whisper Engine**
   - Typed worker protocol, `@huggingface/transformers` pipeline, WebGPU -> WASM fallback, `shader-f16` guard, progress streaming, chunked timestamps, cancel/abort, clear cache.
 - [ ] **Phase 6 — Production UI & Telemetry Panel**
