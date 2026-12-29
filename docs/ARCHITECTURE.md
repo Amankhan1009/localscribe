@@ -54,7 +54,9 @@
 | `src/core/telemetry.ts` | Done (`d879feb`) | Safe `RTF` (`inferenceMs / 1000 / audioDurationSeconds`) math and byte/duration/speed formatters |
 | `src/media/audioDecode.ts` | Done (`d413a9b`) | Safe pre-decode guardrails, best-effort `<video preload="metadata">` duration probe with URL cleanup, `AudioContext.close()` in `finally`, and `OfflineAudioContext` resampling to 16 kHz mono `Float32Array` |
 | `src/media/micRecorder.ts` | Done (`c83322a`) | `MediaRecorder` wrapper with cross-browser MIME negotiation, pause/resume-accurate timer, 15-min auto-stop, permission error mapping, and guaranteed `track.stop()` cleanup |
-| `src/worker/` | Pending (Phase 5) | Typed UI <-> Worker protocol + dedicated ES module worker running `@huggingface/transformers` |
+| `src/worker/protocol.ts` | Done (`ab4c133`) | Discriminated union request/response message protocol between UI thread and Whisper worker |
+| `src/worker/whisper.worker.ts` | Done (`ab4c133`) | Dedicated ES module worker running `@huggingface/transformers` Whisper (`WebGPU` -> `WASM` fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, Cache API size/clear) |
+| `src/worker/client.ts` | Pending (Phase 5 Step 12) | Main-thread client managing worker lifecycle, zero-copy Transferable `ArrayBuffer` sends, and instant `worker.terminate()` cancel |
 | `src/components/` | Pending (Phase 6) | Focused React UI components styled with minimal custom CSS tokens |
 | `tests/` | Partial (Phase 3 done) | Vitest unit tests (`guardrails`, `capabilities`, `exporters`, `telemetry`) |
 | `docs/` | Maintained | Architecture, privacy model, benchmarks, dev log, milestones, deployment plan, limitations |

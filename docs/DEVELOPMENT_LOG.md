@@ -79,3 +79,15 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Implemented `MicRecorderController` with cross-browser MIME probing (`audio/webm;codecs=opus` -> `audio/webm` -> `audio/mp4` -> `audio/ogg;codecs=opus`), pause/resume-accurate elapsed timer, 15-min auto-stop cap, friendly permission/hardware error mapping, async `'stop'` event flush before assembling `Blob`, and guaranteed `track.stop()` cleanup across all exit paths.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 14 files), `vitest run` (**30/30 passed** in 83 ms), and `vite build` (60 ms).
 - **Commit:** `c83322a` — `feat(media): add MediaRecorder mic controller with guaranteed track cleanup` (pushed to `origin/main`).
+- **Docs Commit:** `e51b578` — `docs: mark Phase 4 complete after Step 10 (micRecorder.ts)`.
+
+---
+
+## 2026-12-29 — Phase 5: Web Worker & On-Device Whisper Engine
+
+### Step 11 — Typed Worker Protocol & Whisper Worker (`src/worker/`)
+- Created `src/worker/protocol.ts` and `src/worker/whisper.worker.ts`.
+- Configured `env.allowLocalModels = false`, `env.useBrowserCache = true`, split encoder/decoder dtypes with `shader-f16` downgrade (`fp16` -> `fp32`), automatic `webgpu` -> `wasm` fallback, `chunk_length_s: 30` / `stride_length_s: 5`, `return_timestamps: true`, pipeline `.dispose()`, and zero-RAM `content-length` Cache API measurement.
+- Fixed one TypeScript index-signature error by passing an inline object literal for `dtype` instead of the named `WhisperComponentDtypes` interface.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 16 files), `vitest run` (**30/30 passed** in 89 ms), and `vite build` (61 ms).
+- **Commit:** `ab4c133` — `feat(worker): add typed protocol and Whisper WebGPU/WASM web worker` (pushed to `origin/main`).

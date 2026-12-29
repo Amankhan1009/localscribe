@@ -18,8 +18,9 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] `src/media/audioDecode.ts` (`d413a9b`) — audio + short video -> 16 kHz mono `Float32Array`, codec/no-audio errors, `AudioContext.close()` & `URL.revokeObjectURL()` cleanup.
   - [x] `src/media/micRecorder.ts` (`c83322a`) — `MediaRecorder` start/pause/resume/stop, timer, permission handling, guaranteed `track.stop()`.
   - Verified: **30/30 Vitest tests**, `tsc -b --noEmit` 0 errors, `oxlint` 0 warnings/errors (14 files), `vite build` (60 ms).
-- [ ] **Phase 5 — Web Worker & On-Device Whisper Engine** *(Next)*
-  - Typed worker protocol, `@huggingface/transformers` pipeline, WebGPU -> WASM fallback, `shader-f16` guard, progress streaming, chunked timestamps, cancel/abort, clear cache.
+- [ ] **Phase 5 — Web Worker & On-Device Whisper Engine** *(In progress)*
+  - [x] `src/worker/protocol.ts` & `src/worker/whisper.worker.ts` (`ab4c133`) — typed protocol, `@huggingface/transformers` pipeline, WebGPU -> WASM fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, clear cache.
+  - [ ] `src/worker/client.ts` *(Step 12)* — main-thread worker manager with zero-copy Transferable `ArrayBuffer` transfer and instant `worker.terminate()` cancel.
 - [ ] **Phase 6 — Production UI & Telemetry Panel**
   - Minimal accessible UI: capability banner, 3-tab input switcher, model picker & cache controls, searchable transcript, export buttons, live RTF/backend telemetry panel.
 - [ ] **Phase 7 — Privacy Hardening, Offline Mode & Real Verification**

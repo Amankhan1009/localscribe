@@ -37,7 +37,7 @@ The **only** intended outbound network traffic is the **one-time download** of q
 - [ ] Strict **Content Security Policy (CSP)** restricting `default-src`, `script-src`, and `connect-src` (in `public/_headers` and verified against Hugging Face model redirects + ONNX Runtime WASM).
 - [ ] Security headers in `public/_headers`: `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy` (camera/geolocation disabled; microphone allowed for `self` only).
 - [x] Guaranteed microphone track cleanup (`track.stop()`) in every exit path (`stop`, `cancel`, `onerror`, constructor failure) via `src/media/micRecorder.ts` (`c83322a`).
-- [ ] Explicit **Clear Cached Models** button so users control on-disk model storage.
+- [x] Worker-side cache inspection & clear handler (`clear-cache` disposes pipeline and deletes `'transformers-cache'` in `src/worker/whisper.worker.ts`, `ab4c133`); UI button wired in Phase 6.
 - [ ] Optional PWA / Service Worker offline app-shell caching (Phase 7).
 
 ---
@@ -52,7 +52,7 @@ The **only** intended outbound network traffic is the **one-time download** of q
 | Browser fingerprinting via `adapter.info` | Only displayed locally in UI; never transmitted | Done (`7a5791e`) |
 | Cross-site scripting via transcript text | React escapes rendered text by default; exports written as plain Blobs | Planned Phase 6 |
 | Third-party npm post-install compromise | Unused post-install scripts kept unapproved under npm 11 | Done |
-| Persistent local cache on shared computer | Provide explicit **Clear Cached Models** button | Planned Phase 5/6 |
+| Persistent local cache on shared computer | Worker `clear-cache` handler done (`ab4c133`); UI button in Phase 6 | Partially done |
 
 ---
 
