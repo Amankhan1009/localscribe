@@ -26,8 +26,12 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] `src/index.css`, `CapabilityBanner.tsx`, `ModelControls.tsx`, `TelemetryPanel.tsx` (`2b145d0`, `45729bf`) — minimal accessible studio UI, zero external fonts.
   - [x] `InputTabs.tsx`, `TranscriptView.tsx`, and `App.tsx` (`45729bf`) — all 3 input modes, searchable transcript + `.txt`/`.md`/`.srt`/`.json` exports, full live worker integration.
   - Verified: `typecheck` 0 errors, `vitest` **30/30**, `vite build` **341 ms** (`whisper.worker` bundled!).
-  - Open polish before deploy: fix 1 `oxlint` `react(purity)` warning in `src/App.tsx:212`, and handle **28.7 MB** bundled `.wasm` file vs Cloudflare Pages 25 MiB per-file limit.
-- [ ] **Phase 7 — Privacy Hardening, Offline Mode & Real Verification** *(Next — start with live `npm run dev` test!)*
+  - Open polish before deploy: fix 1 `oxlint` `react(purity)` warning in `src/App.tsx:212` *(fixed locally — pending commit/push)*, and handle **28.7 MB** bundled `.wasm` file vs Cloudflare Pages 25 MiB per-file limit.
+- [ ] **Phase 7 — Privacy Hardening, Offline Mode & Real Verification** *(In progress)*
+  - [x] First live M5 WebGPU mic test verified (`17.24 s` cold load, `0.07x RTF / 14.9x real-time`, `165.6 MB` cache, `apple • metal-3`, multi-threaded WASM active).
+  - [x] Offline DevTools test verified (`1.08 s` warm load, `473 ms` inference on `10 s` clip, **`0.05x RTF / 22.0x real-time`**, `0` uploads). *(Re-capture screenshot with empty Network filter box + true Wi-Fi off for README.)*
+  - [ ] Strict CSP + security headers (`public/_headers`) + resolve 28.7 MB WASM Cloudflare Pages 25 MiB limit.
+  - [ ] Optional PWA / Service Worker offline app-shell caching.
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
 - [ ] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking**
   - Populate `docs/BENCHMARKS.md` with measured M5 WebGPU vs. WASM load time, inference time, RTF, cache size, and accuracy notes.

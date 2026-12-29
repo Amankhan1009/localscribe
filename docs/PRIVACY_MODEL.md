@@ -18,7 +18,7 @@ The **only** intended outbound network traffic is the **one-time download** of q
 | Repeat load of cached model (cache hit / Wi-Fi off) | `0` external requests | **No** |
 | Selecting audio/video file, recording mic, transcribing, exporting | `0` external requests | **No** |
 
-*(Formal DevTools Network-tab and Airplane Mode verification will be executed and documented in Phase 7.)*
+*(Verified once in Chrome DevTools `Offline` mode on M5 WebGPU: `1.08 s` warm load, `473 ms` inference, `0` uploads. Final unfiltered Network-tab + Airplane Mode screenshot capture scheduled before Phase 10 launch.)*
 
 ---
 

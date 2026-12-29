@@ -117,3 +117,21 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Verified `typecheck` (0 errors), `vitest run` (**30/30 passed** in 81 ms), `vite build` (**341 ms**), and `oxlint` (0 errors, 1 minor `react(purity)` warning on `new Date().toISOString()` in `src/App.tsx:212` — queued for quick fix).
 - **Important production deploy catch from `vite build`:** Vite emitted `dist/assets/ort-wasm-simd-threaded.asyncify-AkdHdxrx.wasm` at **28.7 MB (`27.4 MiB`)**, which exceeds **Cloudflare Pages' 25 MiB per-file static asset limit**. Queued to resolve cleanly before Phase 9 deployment.
 - **Commit:** `45729bf` — `feat(ui): wire input tabs, transcript exports, telemetry panel, and App shell` (pushed to `origin/main`).
+
+### Step 15 — Render-Purity Fix & First Live M5 WebGPU Transcription Test
+- Fixed the single `oxlint` `react(purity)` warning in `src/App.tsx` by storing `completedAtIso` in state upon transcription completion (verified `typecheck` 0 errors, `oxlint` 0 warnings/errors across 22 files, `vitest` **30/30 passed** in 85 ms).
+- Tested live in Google Chrome on Apple Silicon M5 (`http://localhost:5173/`):
+  - Capability banner verified green: **`WebGPU: Available`**, **`shader-f16: Yes`**, **`WASM Threads: Multi-threaded`**, **`Free Storage: 10240 MB`**, **`apple • metal-3`**.
+  - After enabling Chrome microphone access in macOS System Settings, recorded an 18s live clip (`48000 Hz / 1ch -> 16 kHz mono`) with `onnx-community/whisper-base.en` (`WebGPU`, `enc:fp16 / dec:q4`):
+    - **Cold Load Time:** `17.24 s`
+    - **Inference Time:** `1.25 s`
+    - **Real-Time Factor:** **`0.07x (14.9x real-time)`**
+    - **Cache Size:** **`165.6 MB`**
+    - Produced 6 clean timestamped segments; mic returned cleanly to `00:00 Ready`.
+- **Offline verification (Chrome DevTools Network set to `Offline`):**
+  - **Warm Load Time:** **`1.08 s`** (down from `17.24 s` cold)
+  - **Inference Time:** **`473 ms`** on a `00:10` live mic recording
+  - **Real-Time Factor:** **`0.05x (22.0x real-time)`**
+  - **Cache Size:** **`165.6 MB`**
+  - Verified note: DevTools Network filter box still had `research` typed in — remember to clear the filter box for the final README proof screenshot.
+  - Qualitative note: `base.en` misheard technical term *"retrieval-augmented generation"* as *"rate-trivial augmented generation"* (ideal comparison prompt when benchmarking `small.en` in Phase 8!).
