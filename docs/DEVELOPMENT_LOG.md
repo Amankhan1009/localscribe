@@ -135,3 +135,10 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
   - **Cache Size:** **`165.6 MB`**
   - Verified note: DevTools Network filter box still had `research` typed in — remember to clear the filter box for the final README proof screenshot.
   - Qualitative note: `base.en` misheard technical term *"retrieval-augmented generation"* as *"rate-trivial augmented generation"* (ideal comparison prompt when benchmarking `small.en` in Phase 8!).
+- **Commit:** `426e02e` — `docs(bench): record real M5 WebGPU cold/warm offline transcription results`.
+
+### Step 16 — Strict CSP, Security Headers & jsDelivr Verification (`public/_headers`)
+- Created `public/_headers` with `COOP: same-origin`, `COEP: credentialless`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), geolocation=(), microphone=(self)`, and strict CSP (`'wasm-unsafe-eval'`, Hugging Face origins only).
+- Verified `dist/_headers` (`621 B`) copied by `vite build` (327 ms).
+- Verified `cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.asyncify.wasm` returns **`HTTP/2 200`** with `CORS: *`, `CORP: cross-origin`, and 1-year `immutable` cache — unblocking `$0` Cloudflare Pages hosting!
+- **Commit:** `362efb0` — `chore(security): add strict CSP, COOP/COEP, and security headers` (pushed to `origin/main`).

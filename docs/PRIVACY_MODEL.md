@@ -34,8 +34,8 @@ The **only** intended outbound network traffic is the **one-time download** of q
 
 ### Planned (Phases 4–9)
 - [x] Pre-decode video duration probe + `URL.revokeObjectURL()` + guaranteed `AudioContext.close()` cleanup (`src/media/audioDecode.ts`, `d413a9b`).
-- [ ] Strict **Content Security Policy (CSP)** restricting `default-src`, `script-src`, and `connect-src` (in `public/_headers` and verified against Hugging Face model redirects + ONNX Runtime WASM).
-- [ ] Security headers in `public/_headers`: `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy` (camera/geolocation disabled; microphone allowed for `self` only).
+- [x] Strict **Content Security Policy (CSP)** + security headers in `public/_headers` (`362efb0`), verified copied to `dist/_headers` (`621 B`). *(Add `https://cdn.jsdelivr.net` in Step 17 when pointing `wasmPaths` to pinned `onnxruntime-web@1.31.1` for Cloudflare Pages.)*
+- [x] Security headers in `public/_headers` (`362efb0`): `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy: camera=(), geolocation=(), microphone=(self)`.
 - [x] Guaranteed microphone track cleanup (`track.stop()`) in every exit path (`stop`, `cancel`, `onerror`, constructor failure) via `src/media/micRecorder.ts` (`c83322a`).
 - [x] Worker-side cache inspection & clear handler (`clear-cache` disposes pipeline and deletes `'transformers-cache'` in `src/worker/whisper.worker.ts`, `ab4c133`); UI button wired in Phase 6.
 - [ ] Optional PWA / Service Worker offline app-shell caching (Phase 7).
