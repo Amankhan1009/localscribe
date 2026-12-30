@@ -87,9 +87,10 @@
 
 | Preset ID | Label | Hugging Face Repo | Approx. Scale | WebGPU Dtypes | WASM Dtypes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `tiny-en` | Tiny (English) | `onnx-community/whisper-tiny.en` | ~39M params | `enc: fp32`, `dec: q4` | `enc: q8`, `dec: q8` |
+| `tiny-en` | Tiny (English) | `onnx-community/whisper-tiny.en` | ~39M params | `enc: fp16`, `dec: q4` *(auto `fp32` if no `shader-f16`)* | `enc: q8`, `dec: q8` |
 | `base-en` *(default)* | Base (English) | `onnx-community/whisper-base.en` | ~74M params | `enc: fp16`, `dec: q4` | `enc: q8`, `dec: q8` |
 | `base-multi` | Base (Multilingual) | `onnx-community/whisper-base` | ~74M params | `enc: fp16`, `dec: q4` | `enc: q8`, `dec: q8` |
 | `small-en` | Small (English) | `onnx-community/whisper-small.en` | ~244M params | `enc: fp16`, `dec: q4` | `enc: q8`, `dec: q8` |
+| `large-v3-turbo` *(opt-in)* | Large v3 Turbo (Multilingual) | `onnx-community/whisper-large-v3-turbo` | ~809M params | `enc: fp16`, `dec: q4` | `enc: q8`, `dec: q8` |
 
 *Exact download and browser-cache MB sizes are intentionally omitted until measured live in Phase 8.*

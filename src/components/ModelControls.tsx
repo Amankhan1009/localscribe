@@ -147,6 +147,12 @@ export function ModelControls({
         </button>
       </div>
 
+      {preset.warning && (
+        <div className="notice notice-warn" style={{ marginTop: 10 }}>
+          {preset.warning}
+        </div>
+      )}
+
       {loadedLabel && !isBusy && (
         <p className="subtle" style={{ margin: '10px 0 0' }}>
           <span className="status-dot" style={{ display: 'inline-block', marginRight: 6 }} />

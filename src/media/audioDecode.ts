@@ -141,8 +141,14 @@ export async function decodeMediaToWhisperAudio(
     throw new Error('Recorded microphone audio is empty (0 bytes).')
   }
 
-  // 2. Decode compressed audio/video bytes with guaranteed AudioContext cleanup.
-  const audioContext = new AudioContext()
+  // 2. Decode directly at Whisper's 16 kHz sample rate when supported to avoid double-resampling
+  //    (e.g., 16 kHz WAV -> 48 kHz hardware rate -> 16 kHz). Always close AudioContext in finally.
+  let audioContext: AudioContext
+  try {
+    audioContext = new AudioContext({ sampleRate: WHISPER_SAMPLE_RATE })
+  } catch {
+    audioContext = new AudioContext()
+  }
   let decoded: AudioBuffer
   try {
     const arrayBuffer = await input.arrayBuffer()

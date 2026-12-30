@@ -2,7 +2,7 @@ export type ExecutionBackend = 'webgpu' | 'wasm'
 
 export type ModelDtype = 'fp32' | 'fp16' | 'q8' | 'q4'
 
-export type ModelId = 'tiny-en' | 'base-en' | 'small-en' | 'base-multi'
+export type ModelId = 'tiny-en' | 'base-en' | 'small-en' | 'base-multi' | 'large-v3-turbo'
 
 export interface WhisperComponentDtypes {
   encoder_model: ModelDtype
@@ -17,6 +17,7 @@ export interface ModelPreset {
   englishOnly: boolean
   minRecommendedStorageMB: number
   summary: string
+  warning?: string
   dtypes: Record<ExecutionBackend, WhisperComponentDtypes>
 }
 
@@ -30,7 +31,7 @@ export const MODEL_PRESETS: readonly ModelPreset[] = [
     minRecommendedStorageMB: 250,
     summary: 'Fastest option for older laptops, mobile devices, and quick drafts.',
     dtypes: {
-      webgpu: { encoder_model: 'fp32', decoder_model_merged: 'q4' },
+      webgpu: { encoder_model: 'fp16', decoder_model_merged: 'q4' },
       wasm: { encoder_model: 'q8', decoder_model_merged: 'q8' },
     },
   },
@@ -68,6 +69,21 @@ export const MODEL_PRESETS: readonly ModelPreset[] = [
     englishOnly: true,
     minRecommendedStorageMB: 1000,
     summary: 'Higher accuracy for accents and technical speech. Best on desktop GPUs.',
+    dtypes: {
+      webgpu: { encoder_model: 'fp16', decoder_model_merged: 'q4' },
+      wasm: { encoder_model: 'q8', decoder_model_merged: 'q8' },
+    },
+  },
+  {
+    id: 'large-v3-turbo',
+    label: 'Large v3 Turbo (Multilingual)',
+    repoId: 'onnx-community/whisper-large-v3-turbo',
+    paramsLabel: '~809M params',
+    englishOnly: false,
+    minRecommendedStorageMB: 2000,
+    summary: 'Highest accuracy and punctuation across languages. Opt-in desktop GPU preset.',
+    warning:
+      'Large one-time download. Best on desktop WebGPU devices (8 GB+ RAM); very slow on CPU (WASM).',
     dtypes: {
       webgpu: { encoder_model: 'fp16', decoder_model_merged: 'q4' },
       wasm: { encoder_model: 'q8', decoder_model_merged: 'q8' },

@@ -442,7 +442,6 @@ export default function App() {
                     <h2 className="doc-title">{loadedMedia.displayName}</h2>
                     <p className="doc-meta">
                       {formatDisplayTimestamp(loadedMedia.decoded.durationSeconds)} ·{' '}
-                      {loadedMedia.decoded.originalSampleRate} Hz /{' '}
                       {loadedMedia.decoded.originalChannels}ch → 16 kHz mono
                     </p>
                   </div>
