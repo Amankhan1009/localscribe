@@ -3,6 +3,7 @@ import { AudioPlayerBar } from './components/AudioPlayerBar'
 import { CapabilityBanner } from './components/CapabilityBanner'
 import { InputTabs } from './components/InputTabs'
 import { ModelControls, type AggregateProgress } from './components/ModelControls'
+import { NotesPanel } from './components/NotesPanel'
 import { TelemetryPanel } from './components/TelemetryPanel'
 import { TranscriptView } from './components/TranscriptView'
 import { detectDeviceCapabilities, type DeviceCapabilities } from './core/capabilities'
@@ -365,6 +366,15 @@ export default function App() {
     })
   }, [])
 
+  const refreshCacheSize = useCallback(() => {
+    void getClient()
+      .getCacheSize()
+      .then((bytes) => setCacheSizeBytes(bytes))
+      .catch(() => {
+        // Cache probing is best-effort.
+      })
+  }, [getClient])
+
   const exportMeta = {
     sourceName: loadedMedia?.displayName,
     modelRepoId: metrics?.modelRepoId,
@@ -536,6 +546,15 @@ export default function App() {
                 </p>
               </div>
             )}
+
+            <NotesPanel
+              transcriptText={segments.map((s) => s.text).join(' ')}
+              sourceName={loadedMedia?.displayName ?? 'localscribe'}
+              preferredBackend={preferredBackend}
+              hasShaderF16={hasShaderF16}
+              canRunInference={capabilities === null || capabilities.canRunInference}
+              onCacheUpdated={refreshCacheSize}
+            />
           </div>
         </main>
       </div>

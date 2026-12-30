@@ -190,3 +190,9 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Shortened `large-v3-turbo` dropdown label to `Large v3 Turbo` and updated its warning with the real measured `~1.5 GB` download cost.
 - Finalized root `README.md` and `docs/` for `v1.0.0`.
 - Added manual Light/Dark theme toggle in the top bar (strict-CSP safe — no inline `<script>`), persisted in `localStorage` under `localscribe-theme` with OS `prefers-color-scheme` fallback.
+- **Commit:** `9c50be0` — `feat(ui): add CSP-safe light/dark toggle and finalize v1.0.0 docs`.
+
+### Phase 11 (v1.5) — Opt-In On-Device Notes & Offline App-Shell Service Worker
+- Created `src/core/notes.ts` + `tests/notes.test.ts` (6 tests), `src/worker/notes.worker.ts`, `src/worker/notesClient.ts`, and `src/components/NotesPanel.tsx` using verified `onnx-community/Qwen2.5-0.5B-Instruct` (`q4f16` on WebGPU+`shader-f16`, `q4` fallback) inside its own dedicated Web Worker so Whisper remains untouched.
+- Added `public/sw.js` and registered it only under `import.meta.env.PROD` in `src/main.tsx` for offline app-shell reloads without intercepting Hugging Face or jsDelivr caches.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 31 files), `vitest run` (**39/39 passed** in 103 ms), and `vite build` (**176 ms**, `dist/` ~1.5 MB).

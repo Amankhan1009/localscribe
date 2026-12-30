@@ -14,7 +14,7 @@ Every document here is updated **only after real verification** (passing tests, 
 | [`PRIVACY_MODEL.md`](./PRIVACY_MODEL.md) | Zero-upload guarantees, expected network activity, threat model, and independent verification procedure | Active (CSP & offline test in Phase 7) |
 | [`BENCHMARKS.md`](./BENCHMARKS.md) | Reproducible benchmark methodology and verified 5-model WebGPU leaderboard (Apple Silicon M5) | Active (all 5 WebGPU presets measured) |
 | [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) | Chronological step-by-step engineering log mapped to verified Git commits | Active (v1.0.0 launch polish) |
-| [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (v1.0.0 complete — Phases 1–10 done) |
+| [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (v1.5 — Phases 1–11 implemented) |
 | [`DEPLOYMENT.md`](./DEPLOYMENT.md) | `$0` Cloudflare Workers Static Assets deployment, verified live URL, and security headers | Live (`localscribe.amankhan34356.workers.dev`) |
 | [`LIMITATIONS.md`](./LIMITATIONS.md) | Honest browser memory guardrails, codec limits, WebGPU/`shader-f16` caveats, and v1 scope boundaries | Active |
 

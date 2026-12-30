@@ -45,6 +45,10 @@ A phase is marked complete **only** after real verification (tests/build/browser
 - [x] **Phase 10 — Documentation & Public Launch Prep** *(v1.0.0 ready!)*
   - Polished root `README.md` (live URL, real 5-model M5 benchmark table, offline verification steps, `docs/` redirect) and finalized `docs/`.
   - Updated `large-v3-turbo` dropdown label and honest `~1.5 GB` warning in `src/core/models.ts`.
-- [ ] **Phase 11 — Optional v1.5 On-Device Notes & Action Items** *(Optional future release)*
-  - Opt-in local quantized LLM summary/action-items extraction inside a Web Worker.
-  - Optional future enhancements: Service Worker for offline *page reload*, WASM vs. WebGPU benchmark rows, noisy real-world audio fixtures.
+- [x] **Phase 11 — Optional v1.5 On-Device Notes & Offline App Shell** *(Code verified; live browser test pending push)*
+  - [x] `src/core/notes.ts` + `tests/notes.test.ts` (6 tests) — `Qwen2.5-0.5B-Instruct` prompt builder, `q4f16`/`q4` selector, `12,000`-char guardrail, output parser.
+  - [x] `src/worker/notes.worker.ts` + `src/worker/notesClient.ts` — separate dedicated Web Worker (keeps Whisper loaded independently), WebGPU -> WASM fallback, instant cancel, `releaseMemory()`.
+  - [x] `src/components/NotesPanel.tsx` — opt-in collapsible panel (current transcript or pasted private text), smooth progress bar, Copy/Export `.md`, VRAM release button.
+  - [x] `public/sw.js` + `src/main.tsx` production registration — same-origin offline app-shell caching (network-first HTML, cache-first `/assets/`), never intercepts HF/jsDelivr weight caches.
+  - Verified: `typecheck` 0 errors, `oxlint` 0 warnings/errors (31 files), `vitest` **39/39 passed**, `vite build` **176 ms** (`dist/` ~1.5 MB).
+  - Remaining optional benchmark item: WASM (CPU) vs. WebGPU comparison rows & real noisy human audio fixtures.

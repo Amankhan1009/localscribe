@@ -57,6 +57,10 @@
 | `src/media/wavEncode.ts` | Done (pending push) | Pure 16-bit PCM WAV encoder for universal playback/seeking and downloading mic recordings & video-extracted audio (`tests/wavEncode.test.ts`) |
 | `src/worker/protocol.ts` | Done (`ab4c133`) | Discriminated union request/response message protocol between UI thread and Whisper worker |
 | `src/worker/whisper.worker.ts` | Done (`ab4c133`) | Dedicated ES module worker running `@huggingface/transformers` Whisper (`WebGPU` -> `WASM` fallback, `shader-f16` guard, progress streaming, chunked timestamps, `.dispose()`, Cache API size/clear) |
+| `src/core/notes.ts` | Done (v1.5) | Pure `Qwen2.5-0.5B-Instruct` prompt builder, `q4f16`/`q4` selector, `12,000`-char input truncation, and output extractor (`tests/notes.test.ts`) |
+| `src/worker/notes.worker.ts` & `src/worker/notesClient.ts` | Done (v1.5) | Separate opt-in Web Worker + RPC client for local LLM notes/action items (isolated from Whisper worker, instant cancel, `releaseMemory()`) |
+| `src/components/NotesPanel.tsx` | Done (v1.5) | Collapsible opt-in notes & action-items UI (current transcript or pasted text, Copy/Export `.md`, smooth progress) |
+| `public/sw.js` | Done (v1.5) | Production-only offline app-shell Service Worker (network-first HTML, cache-first same-origin `/assets/`; ignores cross-origin HF/jsDelivr) |
 | `src/worker/client.ts` | Done (`aa10c4e`) | Main-thread RPC-style client managing lazy worker creation, `requestId` correlation, cloned transferable `ArrayBuffer` sends, crash handling, and instant `worker.terminate()` cancel |
 | `src/components/` | Done (`2b145d0`, `45729bf`) | `CapabilityBanner.tsx`, `ModelControls.tsx`, `TelemetryPanel.tsx`, `InputTabs.tsx`, `TranscriptView.tsx` |
 | `src/App.tsx` | Done (`45729bf`) | Connects capability probe, model/cache controls, 3 input modes, `WhisperWorkerClient` (StrictMode-safe ref), transcript search/export, and telemetry panel |

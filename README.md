@@ -25,7 +25,9 @@ Track live phase progress, verified commits, and architecture decisions in [`doc
 - **On-Device Whisper Engine (Web Worker)** — Runs quantized `onnx-community/whisper-*` models via `@huggingface/transformers` + ONNX Runtime Web off the main UI thread (`WebGPU` primary, automatic `WASM/CPU` fallback), with byte-weighted multi-file progress bar, persistent Browser Cache API storage, instant `Cancel` (`worker.terminate()`), and **Clear cache**.
 - **In-Page Audio Playback & Export** — Scrub/listen locally, click any transcript timestamp to jump straight to that moment, and download universal 16-bit PCM `.wav` for mic recordings and video-extracted audio.
 - **Searchable Transcript & Exports** — Live keyword filter, Copy text, and one-click `.txt`, `.md`, `.srt` (integer-ms safe rounding), and `.json` downloads.
-- **Built-in Run Details & Privacy Controls** — Real-Time Factor (`RTF`), load time, inference time, backend/dtype used, strict **CSP** + **COOP/COEP (`credentialless`)** headers, zero analytics, and zero external fonts.
+- **Built-in Run Details & Privacy Controls** — Real-Time Factor (`RTF`), load time, inference time, backend/dtype used, strict **CSP** + **COOP/COEP (`credentialless`)** headers, Light/Dark theme toggle, zero analytics, and zero external fonts.
+- **Optional On-Device Notes & Action Items (v1.5)** — Strictly opt-in `onnx-community/Qwen2.5-0.5B-Instruct` (`q4f16`/`q4`) running inside a separate dedicated Web Worker to summarize transcripts or pasted private text into Markdown (`Summary`, `Key Points`, `Action Items`) with zero uploads and a one-click **Release LLM memory** button.
+- **Offline App-Shell Service Worker (v1.5)** — Production-only `/sw.js` caches the app shell so `localscribe` reloads even while offline without interfering with model caches.
 
 ---
 
@@ -75,8 +77,8 @@ Measured live at `https://localscribe.amankhan34356.workers.dev` (Chrome, `apple
 npm install
 npm run typecheck   # tsc -b --noEmit
 npm run lint        # oxlint
-npm test            # vitest run (33 tests)
-npm run build       # tsc -b && vite build (~862 KB dist/assets/)
+npm test            # vitest run (39 tests)
+npm run build       # tsc -b && vite build (~1.5 MB dist/)
 npm run dev         # local dev server with COOP/COEP headers
 ```
 
