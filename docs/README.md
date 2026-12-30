@@ -18,6 +18,7 @@ Every document here is updated **only after real verification** (passing tests, 
 | [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (v1.5 — Phases 1–11 implemented) |
 | [`DEPLOYMENT.md`](./DEPLOYMENT.md) | `$0` Cloudflare Workers Static Assets deployment, verified live URL, and security headers | Live (`localscribe.amankhan34356.workers.dev`) |
 | [`LIMITATIONS.md`](./LIMITATIONS.md) | Honest browser memory guardrails, codec limits, WebGPU/`shader-f16` caveats, and v1 scope boundaries | Active |
+| [`ROADMAP.md`](./ROADMAP.md) | Prioritized quick wins and optional v2 future improvements | Active |
 
 ---
 

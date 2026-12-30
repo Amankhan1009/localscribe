@@ -183,3 +183,10 @@ Live phase tracking, commit history, and milestones are maintained in [`docs/MIL
 | [`docs/LIMITATIONS.md`](./docs/LIMITATIONS.md) | Input size/duration guardrails, codec limits, and browser caveats |
 | [`docs/DEVELOPMENT_LOG.md`](./docs/DEVELOPMENT_LOG.md) | Chronological step-by-step build log mapped to Git commits |
 | [`docs/MILESTONES.md`](./docs/MILESTONES.md) | Phase checklist and completion criteria |
+| [`docs/ROADMAP.md`](./docs/ROADMAP.md) | Prioritized quick wins and optional v2 ideas |
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
