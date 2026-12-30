@@ -189,3 +189,4 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
   - `large-v3-turbo` (`fp16 / q4`): **`3.43 s` (`0.14x / 7.0x real-time`)**, `309.22 s` cold load, **`~1.45 GB`** cache delta, **~98% word accuracy** with exact `WebGPU`, `ONNX Runtime`, `Whisper`, `TypeScript`, and sentence punctuation.
 - Shortened `large-v3-turbo` dropdown label to `Large v3 Turbo` and updated its warning with the real measured `~1.5 GB` download cost.
 - Finalized root `README.md` and `docs/` for `v1.0.0`.
+- Added manual Light/Dark theme toggle in the top bar (strict-CSP safe — no inline `<script>`), persisted in `localStorage` under `localscribe-theme` with OS `prefers-color-scheme` fallback.
