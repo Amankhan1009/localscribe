@@ -76,14 +76,14 @@ export const MODEL_PRESETS: readonly ModelPreset[] = [
   },
   {
     id: 'large-v3-turbo',
-    label: 'Large v3 Turbo (Multilingual)',
+    label: 'Large v3 Turbo',
     repoId: 'onnx-community/whisper-large-v3-turbo',
     paramsLabel: '~809M params',
     englishOnly: false,
     minRecommendedStorageMB: 2000,
-    summary: 'Highest accuracy and punctuation across languages. Opt-in desktop GPU preset.',
+    summary: 'Highest accuracy, casing, and punctuation across languages (multilingual).',
     warning:
-      'Large one-time download. Best on desktop WebGPU devices (8 GB+ RAM); very slow on CPU (WASM).',
+      '~1.5 GB one-time download (may take several minutes on Wi-Fi). Best on desktop WebGPU (8 GB+ RAM); very slow on CPU (WASM).',
     dtypes: {
       webgpu: { encoder_model: 'fp16', decoder_model_merged: 'q4' },
       wasm: { encoder_model: 'q8', decoder_model_merged: 'q8' },

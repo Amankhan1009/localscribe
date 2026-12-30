@@ -12,10 +12,10 @@ Every document here is updated **only after real verification** (passing tests, 
 | :--- | :--- | :--- |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | End-to-end data flow, folder boundaries, model presets, and WebGPU/WASM architectural decisions | Active (through Phase 3) |
 | [`PRIVACY_MODEL.md`](./PRIVACY_MODEL.md) | Zero-upload guarantees, expected network activity, threat model, and independent verification procedure | Active (CSP & offline test in Phase 7) |
-| [`BENCHMARKS.md`](./BENCHMARKS.md) | Reproducible benchmark methodology and result matrix for WebGPU vs. WASM on Apple Silicon M5 | Template ready (`TBD` until Phase 8) |
-| [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) | Chronological step-by-step engineering log mapped to verified Git commits | Active (through commit `3d2a1d7`) |
-| [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (Phases 1–6 done, Phase 7 & 9 in progress) |
-| [`DEPLOYMENT.md`](./DEPLOYMENT.md) | `$0` Cloudflare Pages hosting plan, build settings, security headers, and post-deploy checks | Planned (Phase 9) |
+| [`BENCHMARKS.md`](./BENCHMARKS.md) | Reproducible benchmark methodology and verified 5-model WebGPU leaderboard (Apple Silicon M5) | Active (all 5 WebGPU presets measured) |
+| [`DEVELOPMENT_LOG.md`](./DEVELOPMENT_LOG.md) | Chronological step-by-step engineering log mapped to verified Git commits | Active (v1.0.0 launch polish) |
+| [`MILESTONES.md`](./MILESTONES.md) | Phase-by-phase checklist and completion criteria | Active (v1.0.0 complete — Phases 1–10 done) |
+| [`DEPLOYMENT.md`](./DEPLOYMENT.md) | `$0` Cloudflare Workers Static Assets deployment, verified live URL, and security headers | Live (`localscribe.amankhan34356.workers.dev`) |
 | [`LIMITATIONS.md`](./LIMITATIONS.md) | Honest browser memory guardrails, codec limits, WebGPU/`shader-f16` caveats, and v1 scope boundaries | Active |
 
 ---

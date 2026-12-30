@@ -34,15 +34,17 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] Wire `env.backends.onnx.wasm.wasmPaths` + strip duplicate 27.4 MiB `.wasm` from `dist/` + allow `https://cdn.jsdelivr.net` in CSP (`dist/assets/` down to **~852 KB**, `141 ms` build!). *(Pending commit/push.)*
   - [ ] Optional PWA / Service Worker offline app-shell caching.
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
-- [x] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking** *(WebGPU matrix complete; WASM comparison noted as future gap)*
-  - Measured `tiny-en`, `base-en`, `base-multi`, and `small-en` on live production M5 WebGPU using standardized `localscribe-benchmark.wav` (`00:24`).
-  - Recorded exact load times, inference times, RTF (`0.03x`–`0.06x`), cache deltas, and honest accuracy/punctuation trade-offs in `docs/BENCHMARKS.md`.
-- [ ] **Phase 9 — Testing, CI/CD & `$0` Production Deployment** *(Almost done — live URL verified via `curl`!)*
-  - [x] `.github/workflows/ci.yml` (`19052e1`, `3d2a1d7`) — 4 named jobs (`Typecheck`, `Lint`, `Unit Tests`, `Build & Cloudflare Guard`).
+- [x] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking** *(All 5 WebGPU presets measured; WASM comparison noted as future gap)*
+  - Measured `tiny-en` (`fp32` & `fp16`), `base-en`, `base-multi`, `small-en`, and `large-v3-turbo` on live production M5 WebGPU using standardized `localscribe-benchmark.wav` (`00:24`).
+  - Confirmed `tiny-en` `fp16` 27% speedup (`844 ms -> 618 ms`, `38.9x real-time`) and `large-v3-turbo` top quality (`~98%` words, `3.43 s`, `~1.45 GB` cache delta).
+- [x] **Phase 9 — Testing, CI/CD & `$0` Production Deployment**
+  - [x] `.github/workflows/ci.yml` (`19052e1`, `3d2a1d7`) — 4 parallel named jobs (`Typecheck`, `Lint`, `Unit Tests`, `Build & Cloudflare Guard`).
   - [x] Deployed live on Cloudflare Workers Static Assets (`$0` forever, `NODE_VERSION=22`): **`https://localscribe.amankhan34356.workers.dev`**.
   - [x] Verified live HTTPS response headers (`HTTP/2 200`, CSP, COOP, COEP, Permissions-Policy, Referrer-Policy, nosniff, X-Frame-Options).
-  - [ ] Final live-URL Chrome smoke test (`crossOriginIsolated`, 0 CSP console errors, HTTPS mic transcription, offline test).
-- [ ] **Phase 10 — Documentation & Public Launch Prep**
-  - Update `README.md` and `docs/` with real live URL, screenshots, measured benchmark table, and launch summary.
-- [ ] **Phase 11 — Optional v1.5 On-Device Notes & Action Items**
-  - Opt-in local quantized LLM summary/action-items extraction inside a Web Worker (only after v1 is live & verified).
+  - [x] Verified live HTTPS transcription and true Wi-Fi-OFF offline transcription in Chrome on Apple Silicon M5.
+- [x] **Phase 10 — Documentation & Public Launch Prep** *(v1.0.0 ready!)*
+  - Polished root `README.md` (live URL, real 5-model M5 benchmark table, offline verification steps, `docs/` redirect) and finalized `docs/`.
+  - Updated `large-v3-turbo` dropdown label and honest `~1.5 GB` warning in `src/core/models.ts`.
+- [ ] **Phase 11 — Optional v1.5 On-Device Notes & Action Items** *(Optional future release)*
+  - Opt-in local quantized LLM summary/action-items extraction inside a Web Worker.
+  - Optional future enhancements: Service Worker for offline *page reload*, WASM vs. WebGPU benchmark rows, noisy real-world audio fixtures.

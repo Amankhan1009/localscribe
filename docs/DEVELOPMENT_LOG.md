@@ -181,3 +181,11 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
   - Replaced single-file overwrite with byte-weighted `Map<string, FileProgressEntry>` aggregation + monotonic non-backtracking smoothing + `80 ms` throttle in `src/App.tsx`.
   - Stacked progress layout vertically in `src/components/ModelControls.tsx` so `%` never truncates, added smooth CSS easing + indeterminate sliding bar during shader compile/inference (`src/index.css`), dimmed existing transcript slightly during re-runs, clarified `total` cache label, and fixed dropzone `MB`/`min` orphan wrap (`\u00A0`).
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 25 files), `vitest run` (**33/33 passed** in 83 ms), and `vite build` (**149 ms**).
+
+### Phase 10 — Final Model Polish & v1.0.0 Launch Prep
+- Added opt-in `onnx-community/whisper-large-v3-turbo` (`enc:fp16 / dec:q4`), upgraded `tiny-en` WebGPU encoder from `fp32` to `fp16` (verified `encoder_model_fp16.onnx` exists), and fixed `AudioContext({ sampleRate: 16000 })` double-resampling.
+- Measured live production results on `localscribe-benchmark.wav` (`00:24`, M5 WebGPU):
+  - `tiny-en` (`fp16 / q4`): **`618 ms` (`0.03x / 38.9x real-time`)** — **27% faster** than `fp32` (`844 ms`).
+  - `large-v3-turbo` (`fp16 / q4`): **`3.43 s` (`0.14x / 7.0x real-time`)**, `309.22 s` cold load, **`~1.45 GB`** cache delta, **~98% word accuracy** with exact `WebGPU`, `ONNX Runtime`, `Whisper`, `TypeScript`, and sentence punctuation.
+- Shortened `large-v3-turbo` dropdown label to `Large v3 Turbo` and updated its warning with the real measured `~1.5 GB` download cost.
+- Finalized root `README.md` and `docs/` for `v1.0.0`.
