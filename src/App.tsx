@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AudioPlayerBar } from './components/AudioPlayerBar'
 import { CapabilityBanner } from './components/CapabilityBanner'
 import { InputTabs } from './components/InputTabs'
-import { ModelControls } from './components/ModelControls'
+import { ModelControls, type AggregateProgress } from './components/ModelControls'
 import { TelemetryPanel } from './components/TelemetryPanel'
 import { TranscriptView } from './components/TranscriptView'
 import { detectDeviceCapabilities, type DeviceCapabilities } from './core/capabilities'
@@ -39,10 +39,21 @@ function buildAudioDownloadFilename(displayName: string, source: InputSource): s
   return `${safeBase || 'localscribe-audio'}.wav`
 }
 
+interface FileProgressEntry {
+  loaded: number
+  total: number
+  done: boolean
+}
+
+const PROGRESS_THROTTLE_MS = 80
+
 export default function App() {
   const clientRef = useRef<WhisperWorkerClient | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const activeAudioUrlRef = useRef<string | null>(null)
+  const fileProgressRef = useRef<Map<string, FileProgressEntry>>(new Map())
+  const lastProgressEmitRef = useRef(0)
+  const maxAggregatePctRef = useRef(0)
 
   const [capabilities, setCapabilities] = useState<DeviceCapabilities | null>(null)
   const [isDetecting, setIsDetecting] = useState(true)
@@ -53,7 +64,7 @@ export default function App() {
 
   const [isBusy, setIsBusy] = useState(false)
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
-  const [progress, setProgress] = useState<ModelProgressPayload | null>(null)
+  const [progress, setProgress] = useState<AggregateProgress | null>(null)
   const [loadedModelLabel, setLoadedModelLabel] = useState<string | null>(null)
   const [cacheSizeBytes, setCacheSizeBytes] = useState<number | null>(null)
 
@@ -66,15 +77,85 @@ export default function App() {
   const [fellBackToWasm, setFellBackToWasm] = useState(false)
   const [completedAtIso, setCompletedAtIso] = useState<string | undefined>(undefined)
 
+  const resetProgressTracker = useCallback(() => {
+    fileProgressRef.current.clear()
+    lastProgressEmitRef.current = 0
+    maxAggregatePctRef.current = 0
+    setProgress(null)
+  }, [])
+
+  const handleWorkerProgress = useCallback((data: ModelProgressPayload) => {
+    const fileKey = data.file ?? '__unknown__'
+    const map = fileProgressRef.current
+    const prev = map.get(fileKey)
+
+    const isDone = data.status === 'done'
+    const isReady = data.status === 'ready'
+    if (isReady) {
+      resetProgressTracker()
+      return
+    }
+
+    const total =
+      typeof data.total === 'number' && Number.isFinite(data.total) && data.total > 0
+        ? data.total
+        : (prev?.total ?? 0)
+    const loaded = isDone
+      ? total || prev?.loaded || 0
+      : typeof data.loaded === 'number' && Number.isFinite(data.loaded) && data.loaded >= 0
+        ? data.loaded
+        : (prev?.loaded ?? 0)
+
+    map.set(fileKey, { loaded, total, done: isDone || (prev?.done ?? false) })
+
+    const now = performance.now()
+    if (!isDone && data.status !== 'initiate' && now - lastProgressEmitRef.current < PROGRESS_THROTTLE_MS) {
+      return
+    }
+    lastProgressEmitRef.current = now
+
+    let loadedBytes = 0
+    let totalBytes = 0
+    let filesDone = 0
+    for (const entry of map.values()) {
+      loadedBytes += Math.min(entry.loaded, entry.total > 0 ? entry.total : entry.loaded)
+      totalBytes += entry.total
+      if (entry.done) filesDone += 1
+    }
+
+    let percent: number | null = null
+    if (totalBytes > 0) {
+      const rawPct = Math.min(100, (loadedBytes / totalBytes) * 100)
+      // Keep the bar smooth and non-backtracking within a download batch.
+      const smoothPct = Math.max(maxAggregatePctRef.current, rawPct)
+      maxAggregatePctRef.current = smoothPct
+      percent = smoothPct
+    }
+
+    setProgress({
+      percent,
+      activeFile: data.file ?? null,
+      loadedBytes,
+      totalBytes,
+      filesDone,
+      filesTotal: map.size,
+    })
+  }, [resetProgressTracker])
+
   const getClient = useCallback(() => {
     if (!clientRef.current) {
       clientRef.current = new WhisperWorkerClient({
-        onStatus: (event) => setStatusMessage(event.message),
-        onProgress: (data) => setProgress(data),
+        onStatus: (event) => {
+          setStatusMessage(event.message)
+          if (event.stage === 'transcribing' || event.stage === 'fallback') {
+            resetProgressTracker()
+          }
+        },
+        onProgress: handleWorkerProgress,
       })
     }
     return clientRef.current
-  }, [])
+  }, [handleWorkerProgress, resetProgressTracker])
 
   useEffect(() => {
     let cancelled = false
@@ -116,7 +197,7 @@ export default function App() {
 
   const handleLoadModel = async () => {
     setErrorMessage(null)
-    setProgress(null)
+    resetProgressTracker()
     setIsBusy(true)
     try {
       const ready = await getClient().loadModel({
@@ -131,8 +212,9 @@ export default function App() {
       setFellBackToWasm(ready.fellBackToWasm)
       setCacheSizeBytes(ready.cacheSizeBytes)
       setStatusMessage(`Ready on ${ready.backendUsed.toUpperCase()}.`)
-      setProgress(null)
+      resetProgressTracker()
     } catch (error) {
+      resetProgressTracker()
       if (error instanceof Error && error.name === 'AbortError') {
         setStatusMessage('Cancelled.')
       } else {
@@ -145,7 +227,7 @@ export default function App() {
 
   const runTranscription = async (media: LoadedMedia) => {
     setErrorMessage(null)
-    setProgress(null)
+    resetProgressTracker()
     setIsBusy(true)
     setStatusMessage('Transcribing locally...')
     try {
@@ -169,11 +251,11 @@ export default function App() {
         `${preset.label} · ${result.metrics.backend.toUpperCase()} (${result.metrics.dtypeLabel})`,
       )
       setStatusMessage('Done.')
-      setProgress(null)
+      resetProgressTracker()
     } catch (error) {
+      resetProgressTracker()
       if (error instanceof Error && error.name === 'AbortError') {
         setStatusMessage('Cancelled.')
-        setProgress(null)
       } else {
         setErrorMessage(error instanceof Error ? error.message : String(error))
       }
@@ -228,14 +310,14 @@ export default function App() {
 
   const handleCancel = () => {
     clientRef.current?.cancel()
-    setProgress(null)
+    resetProgressTracker()
     setStatusMessage('Cancelled.')
     setIsBusy(false)
   }
 
   const handleClearCache = async () => {
     setErrorMessage(null)
-    setProgress(null)
+    resetProgressTracker()
     setIsBusy(true)
     try {
       const deleted = await getClient().clearCache()
@@ -382,12 +464,14 @@ export default function App() {
                 />
 
                 {segments.length > 0 ? (
-                  <TranscriptView
-                    segments={segments}
-                    meta={exportMeta}
-                    sourceName={loadedMedia.displayName}
-                    onSeek={handleSeek}
-                  />
+                  <div className={isBusy ? 'transcript-card-busy' : undefined}>
+                    <TranscriptView
+                      segments={segments}
+                      meta={exportMeta}
+                      sourceName={loadedMedia.displayName}
+                      onSeek={handleSeek}
+                    />
+                  </div>
                 ) : (
                   <div className="empty-state" aria-live="polite">
                     <p className="empty-title">

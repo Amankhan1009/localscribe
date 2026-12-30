@@ -185,8 +185,8 @@ export function InputTabs({
             </p>
             <p className="dropzone-hint">
               {activeSource === 'video'
-                ? `${VIDEO_EXTENSIONS.join(' · ')} · up to ${INPUT_LIMITS.videoMaxBytes / (1024 * 1024)} MB / ${INPUT_LIMITS.videoMaxSeconds / 60} min`
-                : `${AUDIO_EXTENSIONS.join(' · ')} · up to ${INPUT_LIMITS.audioMaxBytes / (1024 * 1024)} MB / ${INPUT_LIMITS.audioMaxSeconds / 60} min`}
+                ? `${VIDEO_EXTENSIONS.join(' · ')} · max ${INPUT_LIMITS.videoMaxBytes / (1024 * 1024)}\u00A0MB / ${INPUT_LIMITS.videoMaxSeconds / 60}\u00A0min`
+                : `${AUDIO_EXTENSIONS.join(' · ')} · max ${INPUT_LIMITS.audioMaxBytes / (1024 * 1024)}\u00A0MB / ${INPUT_LIMITS.audioMaxSeconds / 60}\u00A0min`}
             </p>
           </div>
         </div>

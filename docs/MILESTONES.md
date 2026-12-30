@@ -34,8 +34,9 @@ A phase is marked complete **only** after real verification (tests/build/browser
   - [x] Wire `env.backends.onnx.wasm.wasmPaths` + strip duplicate 27.4 MiB `.wasm` from `dist/` + allow `https://cdn.jsdelivr.net` in CSP (`dist/assets/` down to **~852 KB**, `141 ms` build!). *(Pending commit/push.)*
   - [ ] Optional PWA / Service Worker offline app-shell caching.
   - Strict CSP & security headers (`public/_headers`), optional offline PWA/Service Worker shell, real DevTools Network-tab zero-upload test, Airplane Mode test, error recovery checks.
-- [ ] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking**
-  - Populate `docs/BENCHMARKS.md` with measured M5 WebGPU vs. WASM load time, inference time, RTF, cache size, and accuracy notes.
+- [x] **Phase 8 — Real Cross-Model / Cross-Backend Benchmarking** *(WebGPU matrix complete; WASM comparison noted as future gap)*
+  - Measured `tiny-en`, `base-en`, `base-multi`, and `small-en` on live production M5 WebGPU using standardized `localscribe-benchmark.wav` (`00:24`).
+  - Recorded exact load times, inference times, RTF (`0.03x`–`0.06x`), cache deltas, and honest accuracy/punctuation trade-offs in `docs/BENCHMARKS.md`.
 - [ ] **Phase 9 — Testing, CI/CD & `$0` Production Deployment** *(Almost done — live URL verified via `curl`!)*
   - [x] `.github/workflows/ci.yml` (`19052e1`, `3d2a1d7`) — 4 named jobs (`Typecheck`, `Lint`, `Unit Tests`, `Build & Cloudflare Guard`).
   - [x] Deployed live on Cloudflare Workers Static Assets (`$0` forever, `NODE_VERSION=22`): **`https://localscribe.amankhan34356.workers.dev`**.

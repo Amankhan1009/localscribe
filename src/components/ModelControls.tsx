@@ -1,6 +1,15 @@
 import { getModelPreset, MODEL_PRESETS, type ModelId } from '../core/models'
 import { formatBytes } from '../core/telemetry'
-import type { ModelProgressPayload } from '../worker/protocol'
+
+export interface AggregateProgress {
+  /** 0..100 overall byte-weighted progress, or null when indeterminate (e.g., shader compile / inference). */
+  percent: number | null
+  activeFile: string | null
+  loadedBytes: number
+  totalBytes: number
+  filesDone: number
+  filesTotal: number
+}
 
 interface ModelControlsProps {
   selectedModelId: ModelId
@@ -12,7 +21,7 @@ interface ModelControlsProps {
   loadedLabel: string | null
   cacheSizeBytes: number | null
   statusMessage: string | null
-  progress: ModelProgressPayload | null
+  progress: AggregateProgress | null
   onLoadModel: () => void
   onCancel: () => void
   onClearCache: () => void
@@ -45,15 +54,36 @@ export function ModelControls({
 }: ModelControlsProps) {
   const preset = getModelPreset(selectedModelId)
   const pct =
-    progress && typeof progress.progress === 'number' && Number.isFinite(progress.progress)
-      ? Math.max(0, Math.min(100, Math.round(progress.progress)))
+    progress && progress.percent !== null && Number.isFinite(progress.percent)
+      ? Math.max(0, Math.min(100, Math.round(progress.percent)))
       : null
+
+  const showProgressArea = isBusy || Boolean(statusMessage) || Boolean(progress)
+  const showIndeterminate = isBusy && pct === null
+
+  let detailLine = ''
+  if (progress) {
+    const parts: string[] = []
+    if (progress.activeFile) {
+      const shortName = progress.activeFile.split('/').pop() ?? progress.activeFile
+      parts.push(shortName)
+    }
+    if (progress.totalBytes > 0) {
+      parts.push(`${formatBytes(progress.loadedBytes)} / ${formatBytes(progress.totalBytes)}`)
+    }
+    if (progress.filesTotal > 1) {
+      parts.push(`${progress.filesDone}/${progress.filesTotal} files`)
+    }
+    detailLine = parts.join(' · ')
+  }
 
   return (
     <section className="rail-section" aria-label="Model settings">
       <div className="section-header">
         <h2 className="section-title">Model</h2>
-        <span className="section-meta">{formatBytes(cacheSizeBytes)} cached</span>
+        <span className="section-meta" title="Total size across all cached models">
+          {formatBytes(cacheSizeBytes)} total
+        </span>
       </div>
 
       <div className="field">
@@ -117,35 +147,38 @@ export function ModelControls({
         </button>
       </div>
 
-      {loadedLabel && (
+      {loadedLabel && !isBusy && (
         <p className="subtle" style={{ margin: '10px 0 0' }}>
           <span className="status-dot" style={{ display: 'inline-block', marginRight: 6 }} />
           {loadedLabel}
         </p>
       )}
 
-      {(statusMessage || progress) && (
+      {showProgressArea && (
         <div className="progress-wrap" aria-live="polite">
-          <div className="progress-meta">
-            <span>{statusMessage ?? progress?.status ?? 'Working...'}</span>
-            {(progress?.file || pct !== null) && (
-              <span className="progress-meta-file">
-                {progress?.file ?? ''}
-                {pct !== null ? ` ${pct}%` : ''}
-              </span>
-            )}
+          <div className="progress-top">
+            <span className="progress-label">{statusMessage ?? 'Working...'}</span>
+            {pct !== null && <span className="progress-pct">{pct}%</span>}
           </div>
-          {pct !== null && (
+
+          {(pct !== null || showIndeterminate) && (
             <div
               className="progress-track"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={pct}
+              aria-valuenow={pct ?? undefined}
+              aria-label={statusMessage ?? 'Progress'}
             >
-              <div className="progress-fill" style={{ width: `${pct}%` }} />
+              {pct !== null ? (
+                <div className="progress-fill" style={{ width: `${pct}%` }} />
+              ) : (
+                <div className="progress-fill-indeterminate" />
+              )}
             </div>
           )}
+
+          {detailLine && <div className="progress-detail">{detailLine}</div>}
         </div>
       )}
     </section>

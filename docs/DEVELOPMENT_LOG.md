@@ -172,3 +172,12 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Redesigned UI into a calm 2-column desktop studio (`52px` top bar, `332px` control rail, editorial transcript canvas) with warm neutral light/dark palette (`prefers-color-scheme`), tabular monospace timestamps, and collapsible `System` / `Run details` tables.
 - Added pure 16-bit PCM WAV encoder (`src/media/wavEncode.ts` + 3 unit tests in `tests/wavEncode.test.ts`), `AudioPlayerBar.tsx` with local playback + `Download audio` / `Download WAV`, guaranteed `URL.revokeObjectURL()` cleanup, and clickable transcript timestamps that seek playback directly.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 25 files), `vitest run` (**33/33 passed** in 110 ms), and `vite build` (**150 ms**, ~859 KB `dist/assets/`).
+
+---
+
+## 2026-12-30 — Phase 8 Benchmarks & Smooth Progress Fix
+- Completed standardized 4-model WebGPU benchmark on live production (`localscribe-benchmark.wav`, `00:24`) and recorded honest results + caveats in `docs/BENCHMARKS.md`.
+- Fixed jagged/jumpy multi-file download progress bar:
+  - Replaced single-file overwrite with byte-weighted `Map<string, FileProgressEntry>` aggregation + monotonic non-backtracking smoothing + `80 ms` throttle in `src/App.tsx`.
+  - Stacked progress layout vertically in `src/components/ModelControls.tsx` so `%` never truncates, added smooth CSS easing + indeterminate sliding bar during shader compile/inference (`src/index.css`), dimmed existing transcript slightly during re-runs, clarified `total` cache label, and fixed dropzone `MB`/`min` orphan wrap (`\u00A0`).
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 25 files), `vitest run` (**33/33 passed** in 83 ms), and `vite build` (**149 ms**).
