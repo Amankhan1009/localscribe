@@ -16,12 +16,11 @@ export interface PreparedNotesInput {
 }
 
 export function resolveNotesDtype(
-  backend: ExecutionBackend,
-  hasShaderF16: boolean,
-): 'q4f16' | 'q4' {
-  if (backend === 'webgpu' && hasShaderF16) {
-    return 'q4f16'
-  }
+  _backend: ExecutionBackend,
+  _hasShaderF16: boolean,
+): 'q4' {
+  // Prefer standard q4 over q4f16 for Qwen2.5-0.5B: avoids fp16 numerical drift
+  // and repetition loops observed on WebGPU q4f16 in Chrome/Metal.
   return 'q4'
 }
 
@@ -55,9 +54,14 @@ export function buildNotesMessages(text: string): ChatMessage[] {
   ]
 }
 
+function cleanAssistantText(text: string): string {
+  const withoutStop = text.includes('<|im_end|>') ? text.split('<|im_end|>')[0] : text
+  return withoutStop.trim()
+}
+
 export function extractAssistantContent(rawOutput: unknown): string {
   if (typeof rawOutput === 'string') {
-    return rawOutput.trim()
+    return cleanAssistantText(rawOutput)
   }
 
   if (!Array.isArray(rawOutput) || rawOutput.length === 0) {
@@ -68,13 +72,13 @@ export function extractAssistantContent(rawOutput: unknown): string {
   const generated = first?.generated_text
 
   if (typeof generated === 'string') {
-    return generated.trim()
+    return cleanAssistantText(generated)
   }
 
   if (Array.isArray(generated) && generated.length > 0) {
     const last = generated[generated.length - 1] as { content?: unknown } | undefined
     if (typeof last?.content === 'string') {
-      return last.content.trim()
+      return cleanAssistantText(last.content)
     }
   }
 

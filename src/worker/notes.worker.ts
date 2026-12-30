@@ -230,8 +230,11 @@ workerScope.addEventListener('message', (event: MessageEvent<NotesWorkerInMessag
         const messages = buildNotesMessages(prepared.text)
         const startMs = performance.now()
         const rawOutput = await activeGenerator!(messages, {
-          max_new_tokens: 320,
-          do_sample: false,
+          max_new_tokens: 280,
+          do_sample: true,
+          temperature: 0.3,
+          top_p: 0.9,
+          repetition_penalty: 1.18,
         })
         const generationMs = performance.now() - startMs
 

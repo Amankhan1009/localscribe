@@ -51,7 +51,7 @@ Built for:
 | **On-Device Whisper** | Runs quantized `onnx-community/whisper-*` models in a dedicated Web Worker (`WebGPU` primary, automatic `WASM/CPU` fallback) with byte-weighted multi-file progress, instant `Cancel` (`worker.terminate()`), and one-click **Clear cache**. |
 | **Playback & Seeking** | Built-in audio player with clickable transcript timestamps; encodes mic recordings and video audio to universal 16-bit PCM `.wav` for smooth scrubbing and offline download. |
 | **Search & Exports** | Live keyword filtering, copy-to-clipboard, and client-side `.txt`, `.md`, `.srt` (integer-ms safe rounding), and `.json` exports. |
-| **Optional Notes (v1.5)** | Strictly opt-in `Qwen2.5-0.5B-Instruct` (`q4f16`/`q4`) in a separate Web Worker that produces grounded Markdown (`Summary`, `Key Points`, `Action Items`) from a transcript or pasted private text, with a `Release LLM memory` button. |
+| **Optional Notes (v1.5)** | Strictly opt-in `Qwen2.5-0.5B-Instruct` (`q4`) in a separate Web Worker that produces grounded Markdown (`Summary`, `Key Points`, `Action Items`) from a transcript or pasted private text, with a `Release LLM memory` button. |
 | **Offline Shell & Themes** | Production Service Worker (`/sw.js`) caches the app shell for offline reloads without touching model caches; CSP-safe Light/Dark theme toggle persisted in `localStorage`. |
 | **Telemetry** | Real-time `Run details` showing input source, backend, model/dtype, load time, inference time, **Real-Time Factor (`RTF`)**, and total browser cache size. |
 

@@ -209,3 +209,13 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
   - **Cache unit consistency:** reused `formatBytes(cacheSizeBytes)` in `TelemetryPanel.tsx` (`2.1 GB` instead of `2190.8 MB`).
 - Captured clean desktop Light & Dark screenshots into `docs/assets/` and embedded them in root `README.md`.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 31 files), `vitest run` (**39/39 passed** in 104 ms), and `vite build` (**191 ms**).
+
+### Post-v1.5.1 Live Verification & Qwen2.5 Loop Fix (`v1.5.2`)
+- Verified `v1.5.1` live (`https://localscribe.amankhan34356.workers.dev`):
+  - **Mobile header (`390×844`):** **PASS** (zero overlap, `.status-adapter` / `.status-local-label` / `.notes-model-meta` hidden, single crisp line).
+  - **WCAG AA contrast:** **PASS** across all measured subtle labels in both Light (`5.35:1–5.79:1`) and Dark (`5.64:1–6.02:1`).
+  - **Cache units & console:** **PASS** (`2.1 GB` unified everywhere, `maxLength=12000`, `0` console/CSP errors).
+  - **End-to-end `Qwen2.5-0.5B-Instruct` pipeline:** **PASS** (`934.7 MB` downloaded, `170.28 s` load, `5.84 s` gen, `Release LLM memory` worked cleanly) — **BUT caught a severe repetition loop** on `WEBGPU (q4f16)` with greedy decoding (`do_sample: false`).
+- Fixed the repetition loop & tiny caret bug:
+  - Switched `resolveNotesDtype()` to `q4` (avoiding `q4f16` fp16 drift on Metal WebGPU), enabled `do_sample: true`, `temperature: 0.3`, `top_p: 0.9`, `repetition_penalty: 1.18`, `max_new_tokens: 280` in `src/worker/notes.worker.ts`, and stripped trailing `<|im_end|>` in `extractAssistantContent()`.
+  - Fixed `.disclosure-chevron` rotation by adding `display: inline-block` in `src/index.css`.

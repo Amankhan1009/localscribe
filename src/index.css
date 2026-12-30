@@ -685,6 +685,7 @@ summary:focus-visible,
 }
 
 .disclosure-chevron {
+  display: inline-block;
   font-size: 11px;
   color: var(--ink-tertiary);
   transition: transform 140ms ease;

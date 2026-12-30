@@ -231,10 +231,9 @@ export function NotesPanel({
 
         <div className="disclosure-body">
           <div className="notice notice-warn" style={{ marginBottom: 12 }}>
-            Opt-in local model (<span className="mono">{NOTES_MODEL_REPO_ID}</span>).{' '}
-            <strong>~935 MB one-time download</strong> (measured on WebGPU <code>q4f16</code>) into
-            Browser Cache in a separate Web Worker, then runs 100% offline. Best on desktop WebGPU;
-            uses extra RAM alongside Whisper.
+            Opt-in local model (<span className="mono">{NOTES_MODEL_REPO_ID}</span>,{' '}
+            <code>q4</code>). Large one-time download into Browser Cache in a separate Web Worker,
+            then runs 100% offline. Best on desktop WebGPU; uses extra RAM alongside Whisper.
           </div>
 
           {transcriptText.trim().length > 0 && (

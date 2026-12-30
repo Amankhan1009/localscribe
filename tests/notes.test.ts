@@ -8,8 +8,8 @@ import {
 } from '../src/core/notes'
 
 describe('resolveNotesDtype', () => {
-  it('uses q4f16 only when WebGPU and shader-f16 are available', () => {
-    expect(resolveNotesDtype('webgpu', true)).toBe('q4f16')
+  it('selects q4 across backends to avoid q4f16 WebGPU repetition loops', () => {
+    expect(resolveNotesDtype('webgpu', true)).toBe('q4')
     expect(resolveNotesDtype('webgpu', false)).toBe('q4')
     expect(resolveNotesDtype('wasm', true)).toBe('q4')
     expect(resolveNotesDtype('wasm', false)).toBe('q4')
@@ -60,8 +60,10 @@ describe('extractAssistantContent', () => {
     expect(extractAssistantContent(output)).toBe('## Summary\nShort recap.')
   })
 
-  it('handles plain string and empty/invalid outputs safely', () => {
-    expect(extractAssistantContent([{ generated_text: ' plain text ' }])).toBe('plain text')
+  it('strips trailing <|im_end|> token and handles plain string/empty outputs', () => {
+    expect(extractAssistantContent([{ generated_text: ' plain text <|im_end|> extra ' }])).toBe(
+      'plain text',
+    )
     expect(extractAssistantContent(' direct ')).toBe('direct')
     expect(extractAssistantContent([])).toBe('')
     expect(extractAssistantContent(null)).toBe('')

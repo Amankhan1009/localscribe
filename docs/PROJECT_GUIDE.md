@@ -77,7 +77,7 @@ Think of the browser like a **restaurant**:
    - Searchable timestamped lines; **clicking any timestamp jumps & plays the audio** right at that second.
    - One-click **Copy**, **`.txt`**, **`.md`**, **`.srt`**, and **`.json`** exports (with safe filename sanitization and delayed `URL.revokeObjectURL` so Safari doesn't cancel downloads).
 8. **Optional v1.5 Notes & Action Items (`src/core/notes.ts`, `src/worker/notes.*`, `src/components/NotesPanel.tsx`):**
-   - Opt-in **`onnx-community/Qwen2.5-0.5B-Instruct`** (`q4f16` on WebGPU+`shader-f16`, `q4` fallback) in its **own separate worker**.
+   - Opt-in **`onnx-community/Qwen2.5-0.5B-Instruct`** (`q4` with `repetition_penalty: 1.18`, `temperature: 0.3` to prevent degeneration loops) in its **own separate worker**.
    - Works on either the **current transcript** or **pasted private text** (capped at `12,000` chars).
    - Outputs grounded Markdown (`## Summary`, `## Key Points`, `## Action Items`) with Copy/Export `.md` and a **`Release LLM memory`** button to free VRAM immediately.
 
