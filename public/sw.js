@@ -4,7 +4,7 @@
 // - Navigation HTML: network-first with cached fallback so updates arrive promptly.
 // - Hashed /assets/ and static icons: cache-first for fast offline reloads.
 
-const SHELL_CACHE = 'localscribe-shell-v1'
+const SHELL_CACHE = 'localscribe-shell-v2'
 const PRECACHE_URLS = ['/', '/index.html', '/favicon.svg']
 
 self.addEventListener('install', (event) => {
