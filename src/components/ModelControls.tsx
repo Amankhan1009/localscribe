@@ -94,12 +94,29 @@ export function ModelControls({
           disabled={isBusy}
           onChange={(e) => onSelectModel(e.target.value as ModelId)}
         >
-          {MODEL_PRESETS.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.label} — {item.paramsLabel}
-            </option>
-          ))}
+          {MODEL_PRESETS.map((item) => {
+            const shortName = item.repoId.replace(/^onnx-community\//, '')
+            const size = item.paramsLabel.replace(/\s*params$/, '')
+            const suffix = item.englishOnly ? '' : ' (multi)'
+            return (
+              <option key={item.id} value={item.id}>
+                {shortName} · {size}
+                {suffix}
+              </option>
+            )
+          })}
         </select>
+        <span className="subtle mono" style={{ fontSize: 11 }}>
+          Source:{' '}
+          <a
+            href={`https://huggingface.co/${preset.repoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'inherit' }}
+          >
+            {preset.repoId}
+          </a>
+        </span>
       </div>
 
       {!preset.englishOnly && (
