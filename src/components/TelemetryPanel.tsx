@@ -1,5 +1,5 @@
 import { formatDisplayTimestamp } from '../core/exporters'
-import { summarizeMetrics, type InferenceMetrics } from '../core/telemetry'
+import { formatBytes, summarizeMetrics, type InferenceMetrics } from '../core/telemetry'
 
 interface TelemetryPanelProps {
   metrics: InferenceMetrics | null
@@ -76,7 +76,7 @@ export function TelemetryPanel({
           ) : (
             <p className="subtle" style={{ margin: 0 }}>
               Metrics appear after a run.
-              {cacheSizeBytes !== null && ` Cache: ${(cacheSizeBytes / (1024 * 1024)).toFixed(1)} MB.`}
+              {cacheSizeBytes !== null && ` Cache: ${formatBytes(cacheSizeBytes)}.`}
             </p>
           )}
 

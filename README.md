@@ -26,6 +26,21 @@ Run quantized Whisper and optional local notes entirely inside your browser — 
 
 </div>
 
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/assets/localscribe-light.png" alt="localscribe studio in Light mode" />
+      <br /><sub><b>Light mode</b> — warm paper daylight studio</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/assets/localscribe-dark.png" alt="localscribe studio in Dark mode" />
+      <br /><sub><b>Dark mode</b> — neutral charcoal studio</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Why `localscribe` Exists

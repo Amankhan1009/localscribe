@@ -196,3 +196,16 @@ Chronological record of verified engineering steps, decisions, fixes, and commit
 - Created `src/core/notes.ts` + `tests/notes.test.ts` (6 tests), `src/worker/notes.worker.ts`, `src/worker/notesClient.ts`, and `src/components/NotesPanel.tsx` using verified `onnx-community/Qwen2.5-0.5B-Instruct` (`q4f16` on WebGPU+`shader-f16`, `q4` fallback) inside its own dedicated Web Worker so Whisper remains untouched.
 - Added `public/sw.js` and registered it only under `import.meta.env.PROD` in `src/main.tsx` for offline app-shell reloads without intercepting Hugging Face or jsDelivr caches.
 - Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 31 files), `vitest run` (**39/39 passed** in 103 ms), and `vite build` (**176 ms**, `dist/` ~1.5 MB).
+
+### Post-v1.5 Live End-to-End QA Audit & Polish (`v1.5.1`)
+- Audited live deployment (`https://localscribe.amankhan34356.workers.dev`) in Chrome (`159.0.0.0`, macOS M5):
+  - **0 console errors / warnings / CSP violations** across entire session.
+  - Strictly same-origin initial load (`5/5` requests); `/sw.js` active and activated; `crossOriginIsolated === true`; `navigator.gpu` (`apple • metal-3`, `shader-f16: true`).
+  - Light/Dark toggle, all 3 input tabs, all 5 Whisper presets + `Large v3 Turbo` warning, `System`/`Run details` disclosures, and **v1.5 `Qwen2.5-0.5B-Instruct` worker** (`notes.worker`, `5%` / `45.3 MB / 934.7 MB · 4/6 files`, clean `Cancel`) all passed.
+- Fixed real issues caught by the audit:
+  - **Mobile header overlap at `390×844`:** hid `.status-adapter`, `.status-local-label`, and `.notes-model-meta` on narrow screens (`<= 640px`).
+  - **WCAG AA contrast:** darkened light `--ink-tertiary` (`#87877f -> #66665e`) and brightened dark `--ink-tertiary` (`#75756d -> #94948a`).
+  - **Honest v1.5 LLM size & limit:** added measured **`~935 MB one-time download`** warning and `maxLength={12000}` on `#notes-input`.
+  - **Cache unit consistency:** reused `formatBytes(cacheSizeBytes)` in `TelemetryPanel.tsx` (`2.1 GB` instead of `2190.8 MB`).
+- Captured clean desktop Light & Dark screenshots into `docs/assets/` and embedded them in root `README.md`.
+- Verified `typecheck` (0 errors), `oxlint` (0 warnings/errors, 31 files), `vitest run` (**39/39 passed** in 104 ms), and `vite build` (**191 ms**).

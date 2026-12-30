@@ -399,10 +399,12 @@ export default function App() {
                 aria-hidden="true"
               />
               {capabilities.webgpuAvailable ? 'WebGPU' : 'WASM'}
-              {capabilities.adapterLabel ? ` · ${capabilities.adapterLabel}` : ''}
+              {capabilities.adapterLabel && (
+                <span className="status-adapter"> · {capabilities.adapterLabel}</span>
+              )}
             </span>
           )}
-          <span className="status-inline">Local only</span>
+          <span className="status-inline status-local-label">Local only</span>
           <button
             type="button"
             className="theme-toggle"

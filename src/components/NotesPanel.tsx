@@ -222,7 +222,7 @@ export function NotesPanel({
             Notes &amp; action items <span className="subtle">(optional · v1.5 local LLM)</span>
           </span>
           <span className="section-meta">
-            {NOTES_MODEL_LABEL}{' '}
+            <span className="notes-model-meta">{NOTES_MODEL_LABEL} </span>
             <span className="disclosure-chevron" aria-hidden="true">
               ▸
             </span>
@@ -231,9 +231,10 @@ export function NotesPanel({
 
         <div className="disclosure-body">
           <div className="notice notice-warn" style={{ marginBottom: 12 }}>
-            Opt-in local model (<span className="mono">{NOTES_MODEL_REPO_ID}</span>). Downloads once
-            into Browser Cache in a separate Web Worker and runs 100% offline. Best on desktop
-            WebGPU; uses extra RAM alongside Whisper.
+            Opt-in local model (<span className="mono">{NOTES_MODEL_REPO_ID}</span>).{' '}
+            <strong>~935 MB one-time download</strong> (measured on WebGPU <code>q4f16</code>) into
+            Browser Cache in a separate Web Worker, then runs 100% offline. Best on desktop WebGPU;
+            uses extra RAM alongside Whisper.
           </div>
 
           {transcriptText.trim().length > 0 && (
@@ -266,6 +267,7 @@ export function NotesPanel({
                 id="notes-input"
                 className="notes-textarea"
                 rows={5}
+                maxLength={MAX_NOTES_INPUT_CHARS}
                 placeholder="Paste private meeting notes, interview text, or lecture notes..."
                 value={pastedText}
                 disabled={isBusy}
