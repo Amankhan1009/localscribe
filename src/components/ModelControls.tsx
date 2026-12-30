@@ -1,4 +1,4 @@
-import { getModelPreset, MODEL_PRESETS, type ModelId } from '../core/models'
+import { DEFAULT_MODEL_ID, getModelPreset, MODEL_PRESETS, type ModelId } from '../core/models'
 import { formatBytes } from '../core/telemetry'
 
 export interface AggregateProgress {
@@ -97,7 +97,10 @@ export function ModelControls({
           {MODEL_PRESETS.map((item) => {
             const shortName = item.repoId.replace(/^onnx-community\//, '')
             const size = item.paramsLabel.replace(/\s*params$/, '')
-            const suffix = item.englishOnly ? '' : ' (multi)'
+            const flags: string[] = []
+            if (!item.englishOnly) flags.push('multi')
+            if (item.id === DEFAULT_MODEL_ID) flags.push('default')
+            const suffix = flags.length > 0 ? ` (${flags.join(', ')})` : ''
             return (
               <option key={item.id} value={item.id}>
                 {shortName} · {size}
