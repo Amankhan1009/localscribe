@@ -1,5 +1,7 @@
 # `localscribe` — Complete Plain-English Project & Interview Guide
 
+> **Personal Reference Only:** This document is a personal study and interview-prep guide for the repository author — **not** official public product documentation. For public-facing overview and technical docs, start at the root [`README.md`](../README.md) or [`docs/README.md`](./README.md).
+
 > **Use this doc anytime** you need to explain `localscribe` out loud — to a friend, a recruiter, a hiring manager, a technical interviewer, or an ML/WebGPU expert. Everything is written in **simple, memorable words** using **100% real, verified facts and numbers** from this repo.
 
 - **Live App:** https://localscribe.amankhan34356.workers.dev

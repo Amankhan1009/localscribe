@@ -10,7 +10,7 @@ Every document here is updated **only after real verification** (passing tests, 
 
 | Document | Purpose | Current Status |
 | :--- | :--- | :--- |
-| [`PROJECT_GUIDE.md`](./PROJECT_GUIDE.md) | Complete plain-English end-to-end guide for explaining `localscribe` to anyone (normal users, recruiters, interviewers, experts) | Active (v1.5.1 complete) |
+| [`PROJECT_GUIDE.md`](./PROJECT_GUIDE.md) | *Personal study & interview-prep notes (not public product docs)* | Personal reference |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | End-to-end data flow, folder boundaries, model presets, and WebGPU/WASM architectural decisions | Active (through Phase 3) |
 | [`PRIVACY_MODEL.md`](./PRIVACY_MODEL.md) | Zero-upload guarantees, expected network activity, threat model, and independent verification procedure | Active (CSP & offline test in Phase 7) |
 | [`BENCHMARKS.md`](./BENCHMARKS.md) | Reproducible benchmark methodology and verified 5-model WebGPU leaderboard (Apple Silicon M5) | Active (all 5 WebGPU presets measured) |
